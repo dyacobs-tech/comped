@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Comped Storefront</title>
+    <style>
+      @font-face {
+        font-family: "Oswald";
+        src: url("assets/oswald-600.woff2") format("woff2");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Oswald";
+        src: url("assets/oswald-300.woff2") format("woff2");
+        font-weight: 300;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Archivo";
+        src: url("assets/archivo-400.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Archivo";
+        src: url("assets/archivo-500.woff2") format("woff2");
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Archivo";
+        src: url("assets/archivo-600.woff2") format("woff2");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        color-scheme: light;
+        --ink: #111418;
+        --ink-soft: #4a4f57;
+        --line: #e4e4e0;
+        --paper: #ffffff;
+        --bottom-pad: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+
+      * { box-sizing: border-box; }
+      html, body {
+        overflow-x: clip;
+        max-width: 100%;
+      }
+      html { background: var(--paper); }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+        font-size: 15px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: var(--bottom-pad);
+      }
+      img { max-width: 100%; }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        background: none;
+        border: none;
+        color: inherit;
+        padding: 0;
+      }
+      [hidden] { display: none !important; }
+
+      /* ---------- Header ---------- */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 48px;
+        text-align: left;
+      }
+      .brand img {
+        height: 46px;
+        width: auto;
+        display: block;
+      }
+      .wordmark {
+        display: flex;
+        flex-direction: column;
+        line-height: 1;
+        font-family: "Oswald", "Archivo", sans-serif;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+      .wordmark .wm-comped {
+        font-weight: 600;
+        font-size: 23px;
+        letter-spacing: 0.01em;
+      }
+      .wordmark .wm-studio {
+        font-weight: 300;
+        font-size: 23px;
+        letter-spacing: 0.3em; /* refined by JS so STUDIO spans COMPED exactly */
+      }
+      .bag-button {
+        position: relative;
+        min-width: 48px;
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+      }
+      .bag-button svg { display: block; }
+      .bag-count {
+        position: absolute;
+        top: 2px;
+        right: 0;
+        min-width: 19px;
+        height: 19px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .bag-count:empty { display: none; }
+
+      /* ---------- Layout ---------- */
+      .page {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 18px;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        margin-top: 10px;
+      }
+      .hero img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        display: block;
+      }
+      .hero-pill {
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        background: var(--ink);
+        color: #fff;
+        font-family: "Oswald", sans-serif;
+        font-weight: 500;
+        font-size: 16px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 13px 30px;
+        border-radius: 999px;
+        min-height: 48px;
+        white-space: nowrap;
+        box-shadow: 0 6px 22px rgba(17, 20, 24, 0.22);
+      }
+      .hero-pill:active { transform: translateX(-50%) scale(0.98); }
+
+      /* ---------- Product view ---------- */
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 6px 10px 6px 2px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink-soft);
+      }
+      .product-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        max-width: 560px;
+        margin: 0 auto;
+      }
+      @media (min-width: 920px) {
+        .product-layout { grid-template-columns: 1fr 1fr; max-width: 1020px; gap: 44px; align-items: start; }
+      }
+      .product-layout > * { min-width: 0; }
+      .product-media { width: 100%; min-width: 0; }
+      .product-media .pm-frame { background: var(--paper); }
+      .product-media .pm-frame img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        display: block;
+      }
+
+      .thumb {
+        width: 62px;
+        height: 62px;
+        min-width: 62px;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 2px solid transparent;
+        padding: 0;
+        background: var(--paper);
+      }
+      .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .thumb[aria-pressed="true"] { border-color: var(--ink); }
+
+      /* Cap thumbnail strip — the only internal horizontal scroller */
+      .thumb-strip {
+        display: flex;
+        gap: 10px;
+        min-width: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+        padding: 4px 2px 10px;
+        margin-top: 10px;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+      }
+      .thumb-strip .thumb { flex: 0 0 auto; }
+
+      .product-info { padding: 10px 0 8px; }
+      .product-name {
+        font-family: "Oswald", sans-serif;
+        font-weight: 600;
+        font-size: 30px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin: 0;
+        line-height: 1.1;
+      }
+      .product-price { font-size: 19px; font-weight: 600; margin: 8px 0 0; }
+      .product-desc { color: var(--ink-soft); margin: 14px 0 0; max-width: 42ch; }
+      .option-label {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin: 24px 0 10px;
+      }
+      .option-label .option-value {
+        font-weight: 500;
+        text-transform: none;
+        letter-spacing: 0;
+        color: var(--ink-soft);
+        margin-left: 6px;
+      }
+      .add-btn {
+        width: 100%;
+        min-height: 54px;
+        margin-top: 26px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: #fff;
+        font-family: "Oswald", sans-serif;
+        font-weight: 600;
+        font-size: 16px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .add-btn:disabled { background: #c9cbce; cursor: not-allowed; }
+
+      /* ---------- Footer ---------- */
+      .site-footer {
+        margin-top: 56px;
+        padding: 0 18px calc(22px + var(--bottom-pad));
+        text-align: center;
+      }
+      .site-footer p {
+        margin: 0;
+        font-size: 12.5px;
+        color: #9a9da3;
+      }
+
+      /* ---------- Bag drawer (inside clipped fixed wrapper) ---------- */
+      .bag-shell {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        max-width: 100%;
+        z-index: 80;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .bag-shell.open { visibility: visible; pointer-events: auto; }
+      .bag-scrim {
+        position: absolute;
+        inset: 0;
+        background: rgba(17, 20, 24, 0.42);
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+      .bag-shell.open .bag-scrim { opacity: 1; }
+      .bag-drawer {
+        position: absolute;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: min(400px, 92vw);
+        background: var(--paper);
+        box-shadow: -12px 0 34px rgba(17, 20, 24, 0.16);
+        transform: translateX(102%);
+        transition: transform 0.28s ease;
+        display: flex;
+        flex-direction: column;
+        visibility: hidden;
+      }
+      .bag-shell.open .bag-drawer { transform: translateX(0); visibility: visible; }
+      @media (prefers-reduced-motion: reduce) {
+        .bag-scrim, .bag-drawer { transition: none; }
+      }
+      .bag-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      .bag-head h2 {
+        margin: 0;
+        font-family: "Oswald", sans-serif;
+        font-weight: 600;
+        font-size: 17px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .bag-close {
+        min-width: 44px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        line-height: 1;
+      }
+      .bag-items { flex: 1; overflow-y: auto; padding: 8px 18px; }
+      .bag-empty { color: var(--ink-soft); padding: 28px 0; text-align: center; }
+      .bag-line {
+        display: grid;
+        grid-template-columns: 64px 1fr auto;
+        gap: 12px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        align-items: start;
+      }
+      .bag-line img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; display: block; }
+      .bag-line .bl-name { font-weight: 600; font-size: 14.5px; }
+      .bag-line .bl-detail { color: var(--ink-soft); font-size: 13px; margin-top: 2px; }
+      .bag-line .bl-price { font-weight: 600; font-size: 14.5px; text-align: right; }
+      .qty-row { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+      .qty-btn {
+        min-width: 36px;
+        min-height: 36px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font-size: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .qty-num { min-width: 26px; text-align: center; font-weight: 500; }
+      .remove-btn {
+        min-height: 36px;
+        padding: 4px 6px;
+        font-size: 12.5px;
+        color: var(--ink-soft);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        margin-left: 6px;
+      }
+      .bag-foot {
+        border-top: 1px solid var(--line);
+        padding: 16px 18px calc(16px + var(--bottom-pad));
+      }
+      .subtotal-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 16px;
+        margin-bottom: 14px;
+      }
+      .subtotal-row .st-label { font-weight: 500; color: var(--ink-soft); }
+      .subtotal-row .st-value { font-weight: 600; font-size: 19px; }
+      .checkout-btn {
+        width: 100%;
+        min-height: 54px;
+        border-radius: 999px;
+        background: #d8d9db;
+        color: #6d7178;
+        font-family: "Oswald", sans-serif;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        cursor: not-allowed;
+      }
+      .checkout-note { text-align: center; color: var(--ink-soft); font-size: 13px; margin: 10px 0 0; }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="brand" id="brandHome" aria-label="Comped Studio — home">
+          <img src="assets/logo-c.png" alt="Comped Studio C logo" width="43" height="46" />
+          <span class="wordmark" aria-hidden="true">
+            <span class="wm-comped" id="wmComped">Comped</span>
+            <span class="wm-studio" id="wmStudio">Studio</span>
+          </span>
+        </button>
+        <button class="bag-button" id="bagOpen" aria-label="Open bag">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#111418" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.5 8h13l-1.1 12.1a1.5 1.5 0 0 1-1.5 1.4H8.1a1.5 1.5 0 0 1-1.5-1.4L5.5 8Z" />
+            <path d="M8.8 10V6.5a3.2 3.2 0 0 1 6.4 0V10" />
+          </svg>
+          <span class="bag-count" id="bagCount"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page">
+      <!-- ============ LANDING ============ -->
+      <section id="view-home">
+        <div class="hero">
+          <img src="assets/hero-twotone-camo-v2.webp" alt="Cap in Two-Tone / Camo" width="1600" height="1600" />
+          <button class="hero-pill" id="heroPill">Cap — $55</button>
+        </div>
+      </section>
+
+      <!-- ============ CAP ============ -->
+      <section id="view-cap" hidden>
+        <button class="back-link" data-back>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          Back
+        </button>
+        <div class="product-layout">
+          <div class="product-media">
+            <div class="pm-frame cap-frame">
+              <img id="capImg" src="assets/cap-01.png" alt="Cap in Two-Tone / Camo" width="1600" height="1600" />
+            </div>
+            <div class="thumb-strip" id="capThumbs" role="group" aria-label="Cap colourways"></div>
+          </div>
+          <div class="product-info">
+            <h1 class="product-name">Cap</h1>
+            <p class="product-price">$55</p>
+            <p class="product-desc">Six-panel structured twill cap.</p>
+
+            <p class="option-label">Colour<span class="option-value" id="capColourName">Two-Tone / Camo</span></p>
+            <p class="option-label">Size<span class="option-value">One size</span></p>
+
+            <button class="add-btn" id="capAdd">Add to bag — $55</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Comped Studio</p>
+    </footer>
+
+    <!-- ============ BAG DRAWER ============ -->
+    <div class="bag-shell" id="bagShell" aria-hidden="true">
+      <div class="bag-scrim" id="bagScrim"></div>
+      <aside class="bag-drawer" role="dialog" aria-label="Shopping bag">
+        <div class="bag-head">
+          <h2>Bag</h2>
+          <button class="bag-close" id="bagClose" aria-label="Close bag">×</button>
+        </div>
+        <div class="bag-items" id="bagItems"></div>
+        <div class="bag-foot">
+          <div class="subtotal-row">
+            <span class="st-label">Subtotal</span>
+            <span class="st-value" id="bagSubtotal">$0</span>
+          </div>
+          <button class="checkout-btn" disabled>Checkout opens at launch</button>
+          <p class="checkout-note">Checkout opens at launch.</p>
+        </div>
+      </aside>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------- Wordmark: STUDIO ink edges aligned to COMPED ---------- */
+        function fitWordmark() {
+          var comped = document.getElementById("wmComped");
+          var studio = document.getElementById("wmStudio");
+          if (!comped || !studio) return;
+          var size = parseFloat(window.getComputedStyle(comped).fontSize) || 23;
+          var canvas = fitWordmark._c || (fitWordmark._c = document.createElement("canvas").getContext("2d"));
+          canvas.font = "600 " + size + "px Oswald";
+          var wC = canvas.measureText("COMPED").width;
+          canvas.font = "300 " + size + "px Oswald";
+          var wS = canvas.measureText("STUDIO").width;
+          var gaps = "STUDIO".length - 1;
+          var ls = (wC - wS) / gaps;
+          if (ls > 0) studio.style.letterSpacing = ls.toFixed(2) + "px";
+        }
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(fitWordmark);
+        }
+        window.addEventListener("load", fitWordmark);
+
+        /* ---------- Data ---------- */
+        var CAP = [
+          { name: "Two-Tone / Camo",    img: "assets/cap-01.png" },
+          { name: "White / Navy",       img: "assets/cap-02.png" },
+          { name: "Black / Black Camo", img: "assets/cap-03.png" },
+          { name: "Light Blue Camo",    img: "assets/cap-04.png" },
+          { name: "Navy / Navy Camo",   img: "assets/cap-05.png" },
+          { name: "Pink Camo",          img: "assets/cap-06.png" }
+        ];
+        var CAP_PRICE = 55;
+
+        /* ---------- View switching with scroll memory ---------- */
+        var views = { home: document.getElementById("view-home"), cap: document.getElementById("view-cap") };
+        var homeScroll = 0;
+        function show(name) {
+          if (name !== "home") homeScroll = window.scrollY;
+          views.home.hidden = name !== "home";
+          views.cap.hidden = name !== "cap";
+          if (name === "home") {
+            window.scrollTo(0, homeScroll);
+          } else {
+            window.scrollTo(0, 0);
+          }
+        }
+        document.getElementById("heroPill").addEventListener("click", function () { show("cap"); });
+        document.getElementById("brandHome").addEventListener("click", function () { show("home"); });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-back]"), function (b) {
+          b.addEventListener("click", function () { show("home"); });
+        });
+
+        /* ---------- Cap ---------- */
+        var capIdx = 0;
+        var capImg = document.getElementById("capImg");
+        var capColourName = document.getElementById("capColourName");
+        var capThumbs = document.getElementById("capThumbs");
+        CAP.forEach(function (c, i) {
+          var b = document.createElement("button");
+          b.className = "thumb";
+          b.setAttribute("aria-label", "Cap in " + c.name);
+          b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+          var im = document.createElement("img");
+          im.src = c.img;
+          im.alt = "";
+          im.loading = "lazy";
+          b.appendChild(im);
+          b.addEventListener("click", function () { selectCap(i); });
+          capThumbs.appendChild(b);
+        });
+        function selectCap(i) {
+          capIdx = i;
+          var c = CAP[i];
+          capImg.src = c.img;
+          capImg.alt = "Cap in " + c.name;
+          capColourName.textContent = c.name;
+          Array.prototype.forEach.call(capThumbs.children, function (el, j) {
+            el.setAttribute("aria-pressed", j === i ? "true" : "false");
+          });
+          var sel = capThumbs.children[i];
+          if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
+
+        /* ---------- Bag ---------- */
+        var bag = [];
+        var bagShell = document.getElementById("bagShell");
+        var bagItems = document.getElementById("bagItems");
+        var bagSubtotal = document.getElementById("bagSubtotal");
+        var bagCount = document.getElementById("bagCount");
+
+        function money(n) { return "$" + n; }
+        function openBag() {
+          bagShell.classList.add("open");
+          bagShell.setAttribute("aria-hidden", "false");
+        }
+        function closeBag() {
+          bagShell.classList.remove("open");
+          bagShell.setAttribute("aria-hidden", "true");
+        }
+        document.getElementById("bagOpen").addEventListener("click", openBag);
+        document.getElementById("bagClose").addEventListener("click", closeBag);
+        document.getElementById("bagScrim").addEventListener("click", closeBag);
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeBag(); });
+
+        function renderBag() {
+          bagItems.innerHTML = "";
+          var total = 0, count = 0;
+          if (!bag.length) {
+            var empty = document.createElement("p");
+            empty.className = "bag-empty";
+            empty.textContent = "Your bag is empty.";
+            bagItems.appendChild(empty);
+          }
+          bag.forEach(function (item, idx) {
+            total += item.price * item.qty;
+            count += item.qty;
+            var line = document.createElement("div");
+            line.className = "bag-line";
+            var im = document.createElement("img");
+            im.src = item.img;
+            im.alt = "";
+            var mid = document.createElement("div");
+            var nm = document.createElement("div");
+            nm.className = "bl-name";
+            nm.textContent = item.name;
+            var dt = document.createElement("div");
+            dt.className = "bl-detail";
+            dt.textContent = item.detail;
+            var qr = document.createElement("div");
+            qr.className = "qty-row";
+            var minus = document.createElement("button");
+            minus.className = "qty-btn";
+            minus.textContent = "−";
+            minus.setAttribute("aria-label", "Decrease quantity");
+            minus.addEventListener("click", function () {
+              item.qty -= 1;
+              if (item.qty <= 0) bag.splice(idx, 1);
+              renderBag();
+            });
+            var qn = document.createElement("span");
+            qn.className = "qty-num";
+            qn.textContent = item.qty;
+            var plus = document.createElement("button");
+            plus.className = "qty-btn";
+            plus.textContent = "+";
+            plus.setAttribute("aria-label", "Increase quantity");
+            plus.addEventListener("click", function () { item.qty += 1; renderBag(); });
+            var rm = document.createElement("button");
+            rm.className = "remove-btn";
+            rm.textContent = "Remove";
+            rm.addEventListener("click", function () { bag.splice(idx, 1); renderBag(); });
+            qr.appendChild(minus);
+            qr.appendChild(qn);
+            qr.appendChild(plus);
+            qr.appendChild(rm);
+            mid.appendChild(nm);
+            mid.appendChild(dt);
+            mid.appendChild(qr);
+            var pr = document.createElement("div");
+            pr.className = "bl-price";
+            pr.textContent = money(item.price * item.qty);
+            line.appendChild(im);
+            line.appendChild(mid);
+            line.appendChild(pr);
+            bagItems.appendChild(line);
+          });
+          bagSubtotal.textContent = money(total);
+          bagCount.textContent = count ? String(count) : "";
+        }
+        function addToBag(name, detail, price, img) {
+          var key = name + "|" + detail;
+          for (var i = 0; i < bag.length; i++) {
+            if (bag[i].key === key) { bag[i].qty += 1; renderBag(); openBag(); return; }
+          }
+          bag.push({ key: key, name: name, detail: detail, price: price, img: img, qty: 1 });
+          renderBag();
+          openBag();
+        }
+        document.getElementById("capAdd").addEventListener("click", function () {
+          var c = CAP[capIdx];
+          addToBag("Cap", c.name + " · One size", CAP_PRICE, c.img);
+        });
+        renderBag();
+      })();
+    </script>
+  </body>
+</html>
