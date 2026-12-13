@@ -192,6 +192,60 @@
       }
       .hero-pill:active { transform: translateX(-50%) scale(0.98); }
 
+      /* ---------- Waitlist ---------- */
+      .waitlist {
+        margin: 68px auto 0;
+        max-width: 480px;
+        text-align: center;
+      }
+      .waitlist-copy {
+        margin: 0 0 16px;
+        font-size: 15px;
+        color: var(--ink);
+      }
+      .waitlist-form {
+        display: flex;
+        gap: 10px;
+      }
+      .waitlist-input {
+        flex: 1 1 auto;
+        min-width: 0;
+        min-height: 48px;
+        padding: 12px 18px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 15px;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      .waitlist-input::placeholder { color: #9a9da3; }
+      .waitlist-input:focus { outline: none; border-color: var(--ink); }
+      .waitlist-btn {
+        flex: 0 0 auto;
+        min-height: 48px;
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: #fff;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+      .waitlist-btn:disabled { background: #c9cbce; cursor: wait; }
+      .waitlist-msg {
+        margin: 12px 0 0;
+        font-size: 13.5px;
+        min-height: 1.4em;
+      }
+      .waitlist-msg.error { color: #b3261e; }
+      .waitlist-success {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 500;
+      }
+
       /* ---------- Product view ---------- */
       .back-link {
         display: inline-flex;
@@ -456,6 +510,16 @@
           <img src="assets/hero-twotone-camo-v2.webp" alt="Cap in Two-Tone / Camo" width="1600" height="1600" />
           <button class="hero-pill" id="heroPill">Cap — $55</button>
         </div>
+
+        <div class="waitlist" id="waitlist">
+          <p class="waitlist-copy">Receive the first shopping notice.</p>
+          <form class="waitlist-form" id="waitlistForm" novalidate>
+            <input class="waitlist-input" id="waitlistEmail" type="email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address" />
+            <button class="waitlist-btn" id="waitlistBtn" type="submit">Notify me</button>
+          </form>
+          <p class="waitlist-msg" id="waitlistMsg" role="status" aria-live="polite"></p>
+          <p class="waitlist-success" id="waitlistSuccess" hidden>You&rsquo;re on the list.</p>
+        </div>
       </section>
 
       <!-- ============ CAP ============ -->
@@ -532,6 +596,43 @@
           document.fonts.ready.then(fitWordmark);
         }
         window.addEventListener("load", fitWordmark);
+
+        /* ---------- Waitlist ---------- */
+        var wlForm = document.getElementById("waitlistForm");
+        var wlEmail = document.getElementById("waitlistEmail");
+        var wlBtn = document.getElementById("waitlistBtn");
+        var wlMsg = document.getElementById("waitlistMsg");
+        var wlSuccess = document.getElementById("waitlistSuccess");
+        function wlError(text) {
+          wlMsg.textContent = text;
+          wlMsg.className = "waitlist-msg error";
+        }
+        wlForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = wlEmail.value.trim();
+          var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+          if (!valid) {
+            wlError("Enter a valid email address.");
+            wlEmail.focus();
+            return;
+          }
+          wlMsg.textContent = "";
+          wlMsg.className = "waitlist-msg";
+          wlBtn.disabled = true;
+          fetch("https://comped-waitlist.dyacobs.workers.dev/signup", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email })
+          }).then(function (res) {
+            if (!res.ok) throw new Error("signup failed");
+            wlForm.hidden = true;
+            wlMsg.hidden = true;
+            wlSuccess.hidden = false;
+          }).catch(function () {
+            wlBtn.disabled = false;
+            wlError("Something went wrong — try again.");
+          });
+        });
 
         /* ---------- Data ---------- */
         var CAP = [
