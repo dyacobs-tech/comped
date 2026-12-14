@@ -831,7 +831,7 @@
         <div class="product-layout">
           <div class="product-media">
             <div class="pm-frame cap-frame">
-              <img id="capImg" src="assets/cap-01.png" alt="Cap in Two-Tone / Camo" width="1600" height="1600" />
+              <img id="capImg" src="assets/cap-01.webp" alt="Cap in Two-Tone / Camo" width="1600" height="1600" />
             </div>
             <div class="thumb-strip" id="capThumbs" role="group" aria-label="Cap colourways"></div>
           </div>
@@ -953,7 +953,7 @@
           <h2 class="soon-title">Products</h2>
           <div class="soon-grid">
             <button class="soon-card" id="productsCap">
-              <img src="assets/cap-01.png" alt="Cap in Two-Tone / Camo" loading="lazy" />
+              <img src="assets/cap-01.webp" alt="Cap in Two-Tone / Camo" loading="lazy" />
               <span class="sc-name">Cap</span>
               <span class="sc-tag">$57</span>
             </button>
@@ -1088,12 +1088,12 @@
 
         /* ---------- Data ---------- */
         var CAP = [
-          { name: "Two-Tone / Camo",    img: "assets/cap-01.png", stitchImg: "assets/cap-01-stitch.png" },
-          { name: "White / Navy",       img: "assets/cap-02.png", stitchImg: "assets/cap-02-stitch.png" },
-          { name: "Black / Black Camo", img: "assets/cap-03.png", stitchImg: "assets/cap-03-stitch.png" },
-          { name: "Olive Camo",       img: "assets/cap-04.png", stitchImg: "assets/cap-04-stitch.png" },
-          { name: "Navy / Navy Camo",   img: "assets/cap-05.png", stitchImg: "assets/cap-05-stitch.png" },
-          { name: "Denim Crown / Navy Brim",        img: "assets/cap-06.png", stitchImg: "assets/cap-06-stitch.png" }
+          { name: "Two-Tone / Camo",    img: "assets/cap-01.webp", stitchImg: "assets/cap-01-stitch.webp" },
+          { name: "White / Navy",       img: "assets/cap-02.webp", stitchImg: "assets/cap-02-stitch.webp" },
+          { name: "Black / Black Camo", img: "assets/cap-03.webp", stitchImg: "assets/cap-03-stitch.webp" },
+          { name: "Olive Camo",       img: "assets/cap-04.webp", stitchImg: "assets/cap-04-stitch.webp" },
+          { name: "Navy / Navy Camo",   img: "assets/cap-05.webp", stitchImg: "assets/cap-05-stitch.webp" },
+          { name: "Denim Crown / Navy Brim",        img: "assets/cap-06.webp", stitchImg: "assets/cap-06-stitch.webp" }
         ];
         var CAP_PRICE = 57;
         var VARIANTS = [
@@ -1145,6 +1145,8 @@
         });
 
 
+        function thumbOf(u) { return u.replace(/(\.webp|\.png)(\?v=\d+)?$/, "-thumb.webp$2"); }
+
         /* ---------- Coming soon garments ---------- */
         var GARMENTS = {
           arc: { title: "Arc Hoodie", items: [
@@ -1194,7 +1196,7 @@
             b.setAttribute("aria-label", g.title + " in " + it.name);
             b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
             var im = document.createElement("img");
-            im.src = it.img;
+            im.src = thumbOf(it.img);
             im.alt = "";
             im.loading = "lazy";
             b.appendChild(im);
@@ -1224,7 +1226,7 @@
           b.setAttribute("aria-label", "Cap in " + c.name);
           b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
           var im = document.createElement("img");
-          im.src = c.img;
+          im.src = thumbOf(c.img);
           im.alt = "";
           im.loading = "lazy";
           b.appendChild(im);
@@ -1313,7 +1315,7 @@
           var frame = document.createElement("span");
           frame.className = "pick-frame";
           var im = document.createElement("img");
-          im.src = o.img;
+          im.src = thumbOf(o.img);
           im.alt = "";
           im.loading = "lazy";
           frame.appendChild(im);
@@ -1377,7 +1379,7 @@
             var line = document.createElement("div");
             line.className = "bag-line";
             var im = document.createElement("img");
-            im.src = item.img;
+            im.src = thumbOf(item.img);
             im.alt = "";
             var mid = document.createElement("div");
             var nm = document.createElement("div");
