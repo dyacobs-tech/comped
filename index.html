@@ -168,7 +168,7 @@
         margin-top: 10px;
       }
       .hero img {
-        width: min(88%, 580px);
+        width: min(88%, 470px);
         height: auto;
         aspect-ratio: 1 / 1;
         display: block;
@@ -196,7 +196,7 @@
 
       /* ---------- Waitlist ---------- */
       .waitlist {
-        margin: 68px auto 0;
+        margin: 46px auto 0;
         max-width: 480px;
         text-align: center;
       }
@@ -670,7 +670,7 @@
       }
 
       /* ---------- Coming soon ---------- */
-      .soon { margin: 84px auto 34px; max-width: 1020px; }
+      .soon { margin: 46px auto 30px; max-width: 1020px; }
       .soon-title {
         font-family: "Oswald", sans-serif;
         font-weight: 600;
@@ -1099,6 +1099,7 @@
           products: document.getElementById("view-products")
         };
         var homeScroll = 0;
+        var backTarget = "home";
         var RACKS = {};
         function show(name) {
           if (name !== "home" && name !== "cover" && views.home.hidden === false) homeScroll = window.scrollY;
@@ -1113,14 +1114,17 @@
         }
         document.getElementById("coverEnter").addEventListener("click", function () { show("home"); });
         Array.prototype.forEach.call(document.querySelectorAll("[data-soon]"), function (b) {
-          b.addEventListener("click", function () { show(b.getAttribute("data-soon")); });
+          b.addEventListener("click", function () {
+            backTarget = views.products.hidden === false ? "products" : "home";
+            show(b.getAttribute("data-soon"));
+          });
         });
-        document.getElementById("heroPill").addEventListener("click", function () { show("cap"); });
+        document.getElementById("heroPill").addEventListener("click", function () { backTarget = "home"; show("cap"); });
         document.getElementById("navProducts").addEventListener("click", function () { show("products"); });
-        document.getElementById("productsCap").addEventListener("click", function () { show("cap"); });
+        document.getElementById("productsCap").addEventListener("click", function () { backTarget = "products"; show("cap"); });
         document.getElementById("brandHome").addEventListener("click", function () { show("home"); });
         Array.prototype.forEach.call(document.querySelectorAll("[data-back]"), function (b) {
-          b.addEventListener("click", function () { show("home"); });
+          b.addEventListener("click", function () { show(backTarget); });
         });
 
 
