@@ -410,6 +410,46 @@
         aspect-ratio: 1 / 1;
         display: block;
       }
+
+      /* ---------- Lightbox zoom ---------- */
+      .pm-frame img, .compare-cell img, .hero img { cursor: zoom-in; }
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(8, 8, 8, 0.97);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        touch-action: none;
+      }
+      .lightbox[hidden] { display: none; }
+      .lightbox img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        cursor: zoom-in;
+        user-select: none;
+        -webkit-user-select: none;
+        will-change: transform;
+      }
+      .lightbox.is-zoomed img { cursor: grab; }
+      .lightbox-close {
+        position: absolute;
+        top: 10px;
+        right: 14px;
+        z-index: 2;
+        width: 48px;
+        height: 48px;
+        border: none;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        font-size: 30px;
+        line-height: 1;
+        cursor: pointer;
+      }
       .compare-cell .cc-name {
         margin: 8px 0 0;
         font-size: 13.5px;
@@ -864,6 +904,11 @@
       </section>
     </main>
 
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Image viewer">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+      <img id="lightboxImg" src="" alt="" draggable="false" />
+    </div>
+
     <footer class="site-footer">
       <p>© 2026 Comped Studio</p>
     </footer>
@@ -1313,6 +1358,101 @@
         } else if (hash === "#compare") {
           show("compare");
         }
+      })();
+
+      /* ---------- Lightbox zoom ---------- */
+      (function () {
+        var lb = document.getElementById("lightbox");
+        var lbImg = document.getElementById("lightboxImg");
+        var scale = 1, tx = 0, ty = 0;
+        var pointers = {}, pinchDist = 0, dragId = null, lastX = 0, lastY = 0, moved = false;
+
+        function apply() {
+          lbImg.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + scale + ")";
+          lb.classList.toggle("is-zoomed", scale > 1);
+          lbImg.style.cursor = scale > 1 ? "grab" : "zoom-in";
+        }
+        function reset() { scale = 1; tx = 0; ty = 0; apply(); }
+        function openZoom(img) {
+          lbImg.src = img.currentSrc || img.src;
+          lbImg.alt = img.alt || "";
+          reset();
+          lb.hidden = false;
+          document.body.style.overflow = "hidden";
+        }
+        function closeZoom() {
+          lb.hidden = true;
+          lbImg.src = "";
+          document.body.style.overflow = "";
+        }
+        function clampPan() {
+          var maxX = (lbImg.clientWidth * scale - lb.clientWidth) / 2 + 60;
+          var maxY = (lbImg.clientHeight * scale - lb.clientHeight) / 2 + 60;
+          tx = Math.max(-Math.max(maxX, 0), Math.min(Math.max(maxX, 0), tx));
+          ty = Math.max(-Math.max(maxY, 0), Math.min(Math.max(maxY, 0), ty));
+        }
+        function setScale(s) {
+          scale = Math.max(1, Math.min(4, s));
+          if (scale === 1) { tx = 0; ty = 0; }
+          clampPan();
+          apply();
+        }
+
+        document.querySelector("main").addEventListener("click", function (e) {
+          var t = e.target;
+          if (t.tagName === "IMG" && (t.closest(".pm-frame") || t.closest(".compare-cell") || t.closest(".hero"))) {
+            openZoom(t);
+          }
+        });
+
+        document.getElementById("lightboxClose").addEventListener("click", closeZoom);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !lb.hidden) closeZoom();
+        });
+        lb.addEventListener("wheel", function (e) {
+          e.preventDefault();
+          setScale(scale * (e.deltaY < 0 ? 1.18 : 0.85));
+        }, { passive: false });
+        lbImg.addEventListener("dblclick", function () {
+          setScale(scale > 1 ? 1 : 2.5);
+        });
+        lb.addEventListener("pointerdown", function (e) {
+          pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+          if (Object.keys(pointers).length === 2) {
+            var p = Object.values(pointers);
+            pinchDist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+            dragId = null;
+          } else if (scale > 1) {
+            dragId = e.pointerId; lastX = e.clientX; lastY = e.clientY; moved = false;
+          }
+        });
+        lb.addEventListener("pointermove", function (e) {
+          if (!pointers[e.pointerId]) return;
+          pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+          if (Object.keys(pointers).length === 2) {
+            var p = Object.values(pointers);
+            var d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+            if (pinchDist > 0) setScale(scale * (d / pinchDist));
+            pinchDist = d;
+          } else if (dragId === e.pointerId && scale > 1) {
+            var dx = e.clientX - lastX, dy = e.clientY - lastY;
+            if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+            tx += dx; ty += dy;
+            lastX = e.clientX; lastY = e.clientY;
+            clampPan();
+            apply();
+          }
+        });
+        function endPointer(e) {
+          delete pointers[e.pointerId];
+          if (dragId === e.pointerId) dragId = null;
+          pinchDist = 0;
+        }
+        lb.addEventListener("pointerup", endPointer);
+        lb.addEventListener("pointercancel", endPointer);
+        lb.addEventListener("click", function (e) {
+          if (e.target === lb && !moved) closeZoom();
+        });
       })();
     </script>
   </body>
