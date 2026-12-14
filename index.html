@@ -705,6 +705,7 @@
       }
       
       .garment-head { text-align: center; }
+      .product-media .garment-frame img { aspect-ratio: 4 / 5; }
       .rack {
         display: flex;
         overflow-x: auto;
@@ -869,13 +870,19 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
           Back
         </button>
-        <div class="garment-head">
-          <h1 class="product-name">Arc Hoodie</h1>
-          <p class="soon-line">Coming soon</p>
+        <div class="product-layout">
+          <div class="product-media">
+            <div class="pm-frame garment-frame">
+              <img id="arcImg" src="assets/arc-grey.webp?v=2" alt="Arc Hoodie in Grey" width="1600" height="2000" />
+            </div>
+            <div class="thumb-strip" id="arcThumbs" role="group" aria-label="Arc Hoodie colourways"></div>
+          </div>
+          <div class="product-info">
+            <h1 class="product-name">Arc Hoodie</h1>
+            <p class="soon-line">Coming soon</p>
+            <p class="option-label">Colour<span class="option-value" id="arcColourName">Grey</span></p>
+          </div>
         </div>
-        <div class="rack" id="arcRack" aria-label="Arc Hoodie colourways"></div>
-        <p class="rack-name" id="arcColourName">Grey</p>
-        <p class="rack-hint">Pull sideways</p>
       </section>
 
       <!-- ============ HOODIE ============ -->
@@ -1167,6 +1174,7 @@
           ] }
         };
         Object.keys(GARMENTS).forEach(function (key) {
+          if (key === "arc") return;
           var g = GARMENTS[key];
           var track = document.getElementById(key + "Rack");
           var label = document.getElementById(key + "ColourName");
@@ -1210,6 +1218,35 @@
             update: update
           };
         });
+
+
+        /* ---------- Arc Hoodie: regular stage view ---------- */
+        (function () {
+          var g = GARMENTS.arc;
+          var img = document.getElementById("arcImg");
+          var label = document.getElementById("arcColourName");
+          var strip = document.getElementById("arcThumbs");
+          g.items.forEach(function (it, i) {
+            var b = document.createElement("button");
+            b.className = "thumb";
+            b.setAttribute("aria-label", g.title + " in " + it.name);
+            b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+            var im = document.createElement("img");
+            im.src = it.img;
+            im.alt = "";
+            im.loading = "lazy";
+            b.appendChild(im);
+            b.addEventListener("click", function () {
+              img.src = it.img;
+              img.alt = g.title + " in " + it.name;
+              label.textContent = it.name;
+              Array.prototype.forEach.call(strip.children, function (c, j) {
+                c.setAttribute("aria-pressed", j === i ? "true" : "false");
+              });
+            });
+            strip.appendChild(b);
+          });
+        })();
 
         /* ---------- Cap ---------- */
         var capIdx = 0;
