@@ -694,82 +694,6 @@
       }
       
       .garment-head { text-align: center; }
-      .wheel {
-        position: relative;
-        height: min(58vh, 560px);
-        margin-top: 10px;
-        perspective: 1100px;
-        overflow: hidden;
-        touch-action: pan-y;
-        cursor: grab;
-        user-select: none;
-        -webkit-user-select: none;
-      }
-      .wheel:active { cursor: grabbing; }
-      .wheel-item {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        will-change: transform, opacity;
-        pointer-events: none;
-      }
-      .wheel-item img {
-        height: 100%;
-        width: auto;
-        max-width: 78vw;
-        object-fit: contain;
-        display: block;
-        -webkit-user-drag: none;
-      }
-      @media (min-width: 920px) { .wheel-item img { max-width: 520px; } }
-      .rack-name { text-align: center; font-size: 15px; margin: 12px 0 0; min-height: 20px; }
-      .rack-hint {
-        text-align: center;
-        color: var(--ink-soft);
-        font-size: 12px;
-        letter-spacing: 0.08em;
-        margin: 6px 0 0;
-      }
-      /* ---------- Coming soon ---------- */
-      .soon { margin: 84px auto 34px; max-width: 1020px; }
-      .soon-title {
-        font-family: "Oswald", sans-serif;
-        font-weight: 600;
-        font-size: 22px;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        text-align: center;
-        margin: 0 0 26px;
-      }
-      .soon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-      @media (min-width: 920px) { .soon-grid { grid-template-columns: repeat(4, 1fr); } }
-      .soon-card { background: var(--paper); border: 1px solid var(--line); padding: 0; text-align: left; }
-      .soon-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
-      .soon-card .sc-name {
-        font-family: "Oswald", sans-serif;
-        font-weight: 600;
-        font-size: 16px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        padding: 12px 14px 0;
-        display: block;
-      }
-      .soon-card .sc-tag { color: var(--ink-soft); font-size: 13px; padding: 3px 14px 14px; display: block; }
-      .soon-line {
-        font-family: "Oswald", sans-serif;
-        font-weight: 500;
-        font-size: 14px;
-        letter-spacing: 0.3em;
-        text-transform: uppercase;
-        color: var(--ink-soft);
-        margin: 12px 0 0;
-      }
-      
-      .garment-head { text-align: center; }
       .rack {
         display: flex;
         overflow-x: auto;
@@ -937,9 +861,9 @@
           <h1 class="product-name">Arc Hoodie</h1>
           <p class="soon-line">Coming soon</p>
         </div>
-        <div class="wheel" id="arcWheel" aria-label="Arc Hoodie colourways"></div>
+        <div class="rack" id="arcRack" aria-label="Arc Hoodie colourways"></div>
         <p class="rack-name" id="arcColourName">Grey</p>
-        <p class="rack-hint">Pull to spin the rail</p>
+        <p class="rack-hint">Pull sideways</p>
       </section>
 
       <!-- ============ HOODIE ============ -->
@@ -952,9 +876,9 @@
           <h1 class="product-name">Hoodie</h1>
           <p class="soon-line">Coming soon</p>
         </div>
-        <div class="wheel" id="hoodieWheel" aria-label="Hoodie colourways"></div>
+        <div class="rack" id="hoodieRack" aria-label="Hoodie colourways"></div>
         <p class="rack-name" id="hoodieColourName">White</p>
-        <p class="rack-hint">Pull to spin the rail</p>
+        <p class="rack-hint">Pull sideways</p>
       </section>
 
       <!-- ============ CREWNECK ============ -->
@@ -967,9 +891,9 @@
           <h1 class="product-name">Crewneck</h1>
           <p class="soon-line">Coming soon</p>
         </div>
-        <div class="wheel" id="crewWheel" aria-label="Crewneck colourways"></div>
+        <div class="rack" id="crewRack" aria-label="Crewneck colourways"></div>
         <p class="rack-name" id="crewColourName">Grey</p>
-        <p class="rack-hint">Pull to spin the rail</p>
+        <p class="rack-hint">Pull sideways</p>
       </section>
 
       <!-- ============ TEE ============ -->
@@ -982,9 +906,9 @@
           <h1 class="product-name">Tee</h1>
           <p class="soon-line">Coming soon</p>
         </div>
-        <div class="wheel" id="teeWheel" aria-label="Tee colourways"></div>
+        <div class="rack" id="teeRack" aria-label="Tee colourways"></div>
         <p class="rack-name" id="teeColourName">White</p>
-        <p class="rack-hint">Pull to spin the rail</p>
+        <p class="rack-hint">Pull sideways</p>
       </section>
 
       <!-- ============ COMPARE ============ -->
@@ -1123,12 +1047,12 @@
           tee: document.getElementById("view-tee")
         };
         var homeScroll = 0;
-        var WHEELS = {};
+        var RACKS = {};
         function show(name) {
           if (name !== "home" && name !== "cover" && views.home.hidden === false) homeScroll = window.scrollY;
           for (var k in views) views[k].hidden = k !== name;
           document.body.classList.toggle("cover-on", name === "cover");
-          if (WHEELS[name]) WHEELS[name].reset();
+          if (RACKS[name]) RACKS[name].reset();
           if (name === "home") {
             window.scrollTo(0, homeScroll);
           } else {
@@ -1186,104 +1110,46 @@
         };
         Object.keys(GARMENTS).forEach(function (key) {
           var g = GARMENTS[key];
-          var stage = document.getElementById(key + "Wheel");
+          var track = document.getElementById(key + "Rack");
           var label = document.getElementById(key + "ColourName");
-          var n = g.items.length;
-          var els = g.items.map(function (it) {
+          g.items.forEach(function (it) {
             var d = document.createElement("div");
-            d.className = "wheel-item";
+            d.className = "rack-item";
             var im = document.createElement("img");
             im.src = it.img;
             im.alt = g.title + " in " + it.name;
             im.loading = "lazy";
-            im.draggable = false;
             d.appendChild(im);
-            stage.appendChild(d);
-            return d;
-          });
-          function wrap(o) {
-            o = ((o % n) + n) % n;
-            if (o > n / 2) o -= n;
-            return o;
-          }
-          var pos = 0, target = 0, raf = null;
-          function render() {
-            var sel = Math.round(pos);
-            els.forEach(function (el, i) {
-              var o = wrap(i - pos);
-              var a = Math.abs(o);
-              var x = Math.sin(o * 0.62) * 118;
-              var sc = Math.max(0.55, 1 - a * 0.17);
-              var rot = o * -16;
-              var op = a >= 2.6 ? 0 : Math.max(0.18, 1 - a * 0.34);
-              el.style.transform = "translate(-50%, -50%) translateX(" + x.toFixed(1) + "%) scale(" + sc.toFixed(3) + ") rotateY(" + rot.toFixed(1) + "deg)";
-              el.style.opacity = op.toFixed(2);
-              el.style.zIndex = String(100 - Math.round(a * 10));
-              el.style.visibility = a >= 2.6 ? "hidden" : "visible";
+            d.addEventListener("click", function () {
+              d.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
             });
-            label.textContent = g.items[((sel % n) + n) % n].name;
-          }
-          function animate() {
-            if (raf) return;
-            var step = function () {
-              var d = target - pos;
-              if (Math.abs(d) < 0.001) { pos = target; render(); raf = null; return; }
-              pos += d * 0.16;
-              render();
-              raf = window.requestAnimationFrame(step);
-            };
-            raf = window.requestAnimationFrame(step);
-          }
-          function goTo(i) {
-            var cur = Math.round(pos);
-            target = cur + wrap(i - cur);
-            animate();
-          }
-          var dragging = false, startX = 0, startPos = 0, moved = 0, pid = null;
-          stage.addEventListener("pointerdown", function (e) {
-            dragging = true; moved = 0; pid = e.pointerId;
-            startX = e.clientX; startPos = pos; target = pos;
-            if (raf) { window.cancelAnimationFrame(raf); raf = null; }
-            stage.setPointerCapture(pid);
+            track.appendChild(d);
           });
-          stage.addEventListener("pointermove", function (e) {
-            if (!dragging || e.pointerId !== pid) return;
-            var dx = e.clientX - startX;
-            moved = Math.max(moved, Math.abs(dx));
-            pos = startPos - dx / (stage.clientWidth * 0.42);
-            render();
-          });
-          function endDrag(e) {
-            if (!dragging || e.pointerId !== pid) return;
-            dragging = false;
-            if (moved < 6) {
-              var tr = stage.getBoundingClientRect();
-              var mid = tr.left + tr.width / 2;
-              var best = -1, bestD = 1e12;
-              els.forEach(function (el, i) {
-                var r = el.getBoundingClientRect();
-                var dist = Math.abs(r.left + r.width / 2 - mid);
-                if (dist < bestD) { bestD = dist; best = i; }
-              });
-              var clicked = -1, cd = 1e12;
-              els.forEach(function (el, i) {
-                var r = el.getBoundingClientRect();
-                if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
-                  var dist = Math.abs(r.left + r.width / 2 - mid);
-                  if (dist < cd) { cd = dist; clicked = i; }
-                }
-              });
-              if (clicked >= 0 && clicked !== best) { goTo(clicked); return; }
+          function update() {
+            if (!track.clientWidth) return;
+            var tr = track.getBoundingClientRect();
+            var mid = tr.left + tr.width / 2;
+            var best = 0, bestD = 1e12;
+            Array.prototype.forEach.call(track.children, function (el, i) {
+              var r = el.getBoundingClientRect();
+              var dist = Math.abs(r.left + r.width / 2 - mid);
+              if (dist < bestD) { bestD = dist; best = i; }
+            });
+            label.textContent = g.items[best].name;
+            Array.prototype.forEach.call(track.children, function (el, j) {
+              el.classList.toggle("off", j !== best);
+            });
+          }
+          var ticking = false;
+          track.addEventListener("scroll", function () {
+            if (!ticking) {
+              ticking = true;
+              window.requestAnimationFrame(function () { update(); ticking = false; });
             }
-            target = Math.round(pos);
-            animate();
-          }
-          stage.addEventListener("pointerup", endDrag);
-          stage.addEventListener("pointercancel", endDrag);
-          render();
-          WHEELS[key] = {
-            reset: function () { pos = 0; target = 0; render(); },
-            update: render
+          }, { passive: true });
+          RACKS[key] = {
+            reset: function () { track.scrollLeft = 0; window.requestAnimationFrame(update); },
+            update: update
           };
         });
 
