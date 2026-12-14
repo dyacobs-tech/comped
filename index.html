@@ -704,9 +704,44 @@
         margin: 12px 0 0;
       }
       
-      .garment-head { text-align: center; }
       .product-media .garment-frame img { aspect-ratio: 4 / 5; }
-      .rack {
+      /* ---------- Coming soon ---------- */
+      .soon { margin: 46px auto 30px; max-width: 1020px; }
+      .soon-title {
+        font-family: "Oswald", sans-serif;
+        font-weight: 600;
+        font-size: 22px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        text-align: center;
+        margin: 0 0 26px;
+      }
+      .soon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (min-width: 920px) { .soon-grid { grid-template-columns: repeat(4, 1fr); } }
+      .soon-card { background: var(--paper); border: 1px solid var(--line); padding: 0; text-align: left; }
+      .soon-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: contain; display: block; }
+      .soon-card .sc-name {
+        font-family: "Oswald", sans-serif;
+        font-weight: 600;
+        font-size: 16px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 12px 14px 0;
+        display: block;
+      }
+      .soon-card .sc-tag { color: var(--ink-soft); font-size: 13px; padding: 3px 14px 14px; display: block; }
+      .soon-line {
+        font-family: "Oswald", sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin: 12px 0 0;
+      }
+      
+      .garment-head { text-align: center; }
+            .rack {
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
@@ -885,19 +920,26 @@
         </div>
       </section>
 
+
       <!-- ============ HOODIE ============ -->
       <section id="view-hoodie" hidden>
         <button class="back-link" data-back>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
           Back
         </button>
-        <div class="garment-head">
-          <h1 class="product-name">Hoodie</h1>
-          <p class="soon-line">Coming soon</p>
+        <div class="product-layout">
+          <div class="product-media">
+            <div class="pm-frame garment-frame">
+              <img id="hoodieImg" src="assets/fleece-hoodie-white.webp?v=2" alt="Hoodie in White" width="1600" height="2000" />
+            </div>
+            <div class="thumb-strip" id="hoodieThumbs" role="group" aria-label="Hoodie colourways"></div>
+          </div>
+          <div class="product-info">
+            <h1 class="product-name">Hoodie</h1>
+            <p class="soon-line">Coming soon</p>
+            <p class="option-label">Colour<span class="option-value" id="hoodieColourName">White</span></p>
+          </div>
         </div>
-        <div class="rack" id="hoodieRack" aria-label="Hoodie colourways"></div>
-        <p class="rack-name" id="hoodieColourName">White</p>
-        <p class="rack-hint">Pull sideways</p>
       </section>
 
       <!-- ============ CREWNECK ============ -->
@@ -906,13 +948,19 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
           Back
         </button>
-        <div class="garment-head">
-          <h1 class="product-name">Crewneck</h1>
-          <p class="soon-line">Coming soon</p>
+        <div class="product-layout">
+          <div class="product-media">
+            <div class="pm-frame garment-frame">
+              <img id="crewImg" src="assets/crew-grey.webp?v=3" alt="Crewneck in Grey" width="1600" height="2000" />
+            </div>
+            <div class="thumb-strip" id="crewThumbs" role="group" aria-label="Crewneck colourways"></div>
+          </div>
+          <div class="product-info">
+            <h1 class="product-name">Crewneck</h1>
+            <p class="soon-line">Coming soon</p>
+            <p class="option-label">Colour<span class="option-value" id="crewColourName">Grey</span></p>
+          </div>
         </div>
-        <div class="rack" id="crewRack" aria-label="Crewneck colourways"></div>
-        <p class="rack-name" id="crewColourName">Grey</p>
-        <p class="rack-hint">Pull sideways</p>
       </section>
 
       <!-- ============ TEE ============ -->
@@ -921,15 +969,20 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
           Back
         </button>
-        <div class="garment-head">
-          <h1 class="product-name">Tee</h1>
-          <p class="soon-line">Coming soon</p>
+        <div class="product-layout">
+          <div class="product-media">
+            <div class="pm-frame garment-frame">
+              <img id="teeImg" src="assets/tee-white.webp?v=3" alt="Tee in White" width="1600" height="2000" />
+            </div>
+            <div class="thumb-strip" id="teeThumbs" role="group" aria-label="Tee colourways"></div>
+          </div>
+          <div class="product-info">
+            <h1 class="product-name">Tee</h1>
+            <p class="soon-line">Coming soon</p>
+            <p class="option-label">Colour<span class="option-value" id="teeColourName">White</span></p>
+          </div>
         </div>
-        <div class="rack" id="teeRack" aria-label="Tee colourways"></div>
-        <p class="rack-name" id="teeColourName">White</p>
-        <p class="rack-hint">Pull sideways</p>
       </section>
-
 
       <!-- ============ PRODUCTS ============ -->
       <section id="view-products" hidden>
@@ -1107,12 +1160,10 @@
         };
         var homeScroll = 0;
         var backTarget = "home";
-        var RACKS = {};
         function show(name) {
           if (name !== "home" && name !== "cover" && views.home.hidden === false) homeScroll = window.scrollY;
           for (var k in views) views[k].hidden = k !== name;
           document.body.classList.toggle("cover-on", name === "cover");
-          if (RACKS[name]) RACKS[name].reset();
           if (name === "home") {
             window.scrollTo(0, homeScroll);
           } else {
@@ -1174,58 +1225,10 @@
           ] }
         };
         Object.keys(GARMENTS).forEach(function (key) {
-          if (key === "arc") return;
           var g = GARMENTS[key];
-          var track = document.getElementById(key + "Rack");
+          var img = document.getElementById(key + "Img");
           var label = document.getElementById(key + "ColourName");
-          g.items.forEach(function (it) {
-            var d = document.createElement("div");
-            d.className = "rack-item";
-            var im = document.createElement("img");
-            im.src = it.img;
-            im.alt = g.title + " in " + it.name;
-            im.loading = "lazy";
-            d.appendChild(im);
-            d.addEventListener("click", function () {
-              d.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-            });
-            track.appendChild(d);
-          });
-          function update() {
-            if (!track.clientWidth) return;
-            var tr = track.getBoundingClientRect();
-            var mid = tr.left + tr.width / 2;
-            var best = 0, bestD = 1e12;
-            Array.prototype.forEach.call(track.children, function (el, i) {
-              var r = el.getBoundingClientRect();
-              var dist = Math.abs(r.left + r.width / 2 - mid);
-              if (dist < bestD) { bestD = dist; best = i; }
-            });
-            label.textContent = g.items[best].name;
-            Array.prototype.forEach.call(track.children, function (el, j) {
-              el.classList.toggle("off", j !== best);
-            });
-          }
-          var ticking = false;
-          track.addEventListener("scroll", function () {
-            if (!ticking) {
-              ticking = true;
-              window.requestAnimationFrame(function () { update(); ticking = false; });
-            }
-          }, { passive: true });
-          RACKS[key] = {
-            reset: function () { track.scrollLeft = 0; window.requestAnimationFrame(update); },
-            update: update
-          };
-        });
-
-
-        /* ---------- Arc Hoodie: regular stage view ---------- */
-        (function () {
-          var g = GARMENTS.arc;
-          var img = document.getElementById("arcImg");
-          var label = document.getElementById("arcColourName");
-          var strip = document.getElementById("arcThumbs");
+          var strip = document.getElementById(key + "Thumbs");
           g.items.forEach(function (it, i) {
             var b = document.createElement("button");
             b.className = "thumb";
@@ -1246,7 +1249,7 @@
             });
             strip.appendChild(b);
           });
-        })();
+        });
 
         /* ---------- Cap ---------- */
         var capIdx = 0;
