@@ -592,9 +592,70 @@
         cursor: not-allowed;
       }
       .checkout-note { text-align: center; color: var(--ink-soft); font-size: 13px; margin: 10px 0 0; }
+
+      /* ---------- Cover ---------- */
+      body.cover-on .site-header, body.cover-on .site-footer { display: none; }
+      .cover {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 56px;
+        width: 100%;
+        min-height: calc(100vh - 40px);
+        background: var(--paper);
+        padding: 0;
+      }
+      .cover-lockup { display: flex; align-items: center; gap: 20px; }
+      .cover-lockup img { height: 92px; width: auto; display: block; }
+      .cover-wm .wm-comped, .cover-wm .wm-studio { font-size: 40px; }
+      .cover-enter {
+        font-family: "Oswald", sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      /* ---------- Coming soon ---------- */
+      .soon { margin: 84px auto 34px; max-width: 1020px; }
+      .soon-title {
+        font-family: "Oswald", sans-serif;
+        font-weight: 600;
+        font-size: 22px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        text-align: center;
+        margin: 0 0 26px;
+      }
+      .soon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (min-width: 920px) { .soon-grid { grid-template-columns: repeat(4, 1fr); } }
+      .soon-card { background: var(--paper); border: 1px solid var(--line); padding: 0; text-align: left; }
+      .soon-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+      .soon-card .sc-name {
+        font-family: "Oswald", sans-serif;
+        font-weight: 600;
+        font-size: 16px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 12px 14px 0;
+        display: block;
+      }
+      .soon-card .sc-tag { color: var(--ink-soft); font-size: 13px; padding: 3px 14px 14px; display: block; }
+      .soon-line {
+        font-family: "Oswald", sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin: 12px 0 0;
+      }
+      .product-media .garment-frame img { aspect-ratio: auto; }
     </style>
   </head>
-  <body>
+  <body class="cover-on">
     <header class="site-header">
       <div class="header-inner">
         <button class="brand" id="brandHome" aria-label="Comped Studio — home">
@@ -615,8 +676,22 @@
     </header>
 
     <main class="page">
+      <!-- ============ COVER ============ -->
+      <section id="view-cover">
+        <button class="cover" id="coverEnter" aria-label="Enter Comped Studio">
+          <span class="cover-lockup">
+            <img src="assets/logo-c.png" alt="" width="86" height="92" />
+            <span class="wordmark cover-wm" aria-hidden="true">
+              <span class="wm-comped" id="wmCompedCover">Comped</span>
+              <span class="wm-studio" id="wmStudioCover">Studio</span>
+            </span>
+          </span>
+          <span class="cover-enter">Enter</span>
+        </button>
+      </section>
+
       <!-- ============ LANDING ============ -->
-      <section id="view-home">
+      <section id="view-home" hidden>
         <div class="hero">
           <img src="assets/hero-twotone-camo-v2.webp" alt="Cap in Two-Tone / Camo" width="1600" height="1600" />
           <button class="hero-pill" id="heroPill">Cap — $57</button>
@@ -630,6 +705,32 @@
           </form>
           <p class="waitlist-msg" id="waitlistMsg" role="status" aria-live="polite"></p>
           <p class="waitlist-success" id="waitlistSuccess" hidden>You&rsquo;re on the list.</p>
+        </div>
+
+        <div class="soon">
+          <h2 class="soon-title">Coming Soon</h2>
+          <div class="soon-grid">
+            <button class="soon-card" data-soon="arc">
+              <img src="assets/arc-grey.webp" alt="Arc Hoodie in Grey" loading="lazy" />
+              <span class="sc-name">Arc Hoodie</span>
+              <span class="sc-tag">Coming soon</span>
+            </button>
+            <button class="soon-card" data-soon="hoodie">
+              <img src="assets/fleece-hoodie-white.webp" alt="Hoodie in White" loading="lazy" />
+              <span class="sc-name">Hoodie</span>
+              <span class="sc-tag">Coming soon</span>
+            </button>
+            <button class="soon-card" data-soon="crew">
+              <img src="assets/crew-grey.webp" alt="Crewneck in Grey" loading="lazy" />
+              <span class="sc-name">Crewneck</span>
+              <span class="sc-tag">Coming soon</span>
+            </button>
+            <button class="soon-card" data-soon="tee">
+              <img src="assets/tee-white.webp" alt="Tee in White" loading="lazy" />
+              <span class="sc-name">Tee</span>
+              <span class="sc-tag">Coming soon</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -663,6 +764,91 @@
             <p class="option-label">Size<span class="option-value">One size</span></p>
 
             <button class="add-btn" id="capAdd">Add to bag — $57</button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============ ARC HOODIE ============ -->
+      <section id="view-arc" hidden>
+        <button class="back-link" data-back>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          Back
+        </button>
+        <div class="product-layout">
+          <div class="product-media">
+            <div class="pm-frame garment-frame">
+              <img id="arcImg" src="assets/arc-grey.webp" alt="Arc Hoodie in Grey" width="1600" height="1600" />
+            </div>
+            <div class="thumb-strip" id="arcThumbs" role="group" aria-label="Arc Hoodie colourways"></div>
+          </div>
+          <div class="product-info">
+            <h1 class="product-name">Arc Hoodie</h1>
+            <p class="soon-line">Coming soon</p>
+            <p class="option-label">Colour<span class="option-value" id="arcColourName">Grey</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HOODIE ============ -->
+      <section id="view-hoodie" hidden>
+        <button class="back-link" data-back>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          Back
+        </button>
+        <div class="product-layout">
+          <div class="product-media">
+            <div class="pm-frame garment-frame">
+              <img id="hoodieImg" src="assets/fleece-hoodie-white.webp" alt="Hoodie in White" width="1600" height="1600" />
+            </div>
+            <div class="thumb-strip" id="hoodieThumbs" role="group" aria-label="Hoodie colourways"></div>
+          </div>
+          <div class="product-info">
+            <h1 class="product-name">Hoodie</h1>
+            <p class="soon-line">Coming soon</p>
+            <p class="option-label">Colour<span class="option-value" id="hoodieColourName">White</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CREWNECK ============ -->
+      <section id="view-crew" hidden>
+        <button class="back-link" data-back>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          Back
+        </button>
+        <div class="product-layout">
+          <div class="product-media">
+            <div class="pm-frame garment-frame">
+              <img id="crewImg" src="assets/crew-grey.webp" alt="Crewneck in Grey" width="1600" height="1600" />
+            </div>
+            <div class="thumb-strip" id="crewThumbs" role="group" aria-label="Crewneck colourways"></div>
+          </div>
+          <div class="product-info">
+            <h1 class="product-name">Crewneck</h1>
+            <p class="soon-line">Coming soon</p>
+            <p class="option-label">Colour<span class="option-value" id="crewColourName">Grey</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TEE ============ -->
+      <section id="view-tee" hidden>
+        <button class="back-link" data-back>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          Back
+        </button>
+        <div class="product-layout">
+          <div class="product-media">
+            <div class="pm-frame garment-frame">
+              <img id="teeImg" src="assets/tee-white.webp" alt="Tee in White" width="1600" height="1600" />
+            </div>
+            <div class="thumb-strip" id="teeThumbs" role="group" aria-label="Tee colourways"></div>
+          </div>
+          <div class="product-info">
+            <h1 class="product-name">Tee</h1>
+            <p class="soon-line">Coming soon</p>
+            <p class="option-label">Colour<span class="option-value" id="teeColourName">White</span></p>
           </div>
         </div>
       </section>
@@ -708,8 +894,12 @@
 
         /* ---------- Wordmark: STUDIO ink edges aligned to COMPED ---------- */
         function fitWordmark() {
-          var comped = document.getElementById("wmComped");
-          var studio = document.getElementById("wmStudio");
+          fitPair("wmComped", "wmStudio");
+          fitPair("wmCompedCover", "wmStudioCover");
+        }
+        function fitPair(cId, sId) {
+          var comped = document.getElementById(cId);
+          var studio = document.getElementById(sId);
           if (!comped || !studio) return;
           var size = parseFloat(window.getComputedStyle(comped).fontSize) || 23;
           var canvas = fitWordmark._c || (fitWordmark._c = document.createElement("canvas").getContext("2d"));
@@ -784,26 +974,100 @@
 
         /* ---------- View switching with scroll memory ---------- */
         var views = {
+          cover: document.getElementById("view-cover"),
           home: document.getElementById("view-home"),
           cap: document.getElementById("view-cap"),
-          compare: document.getElementById("view-compare")
+          compare: document.getElementById("view-compare"),
+          arc: document.getElementById("view-arc"),
+          hoodie: document.getElementById("view-hoodie"),
+          crew: document.getElementById("view-crew"),
+          tee: document.getElementById("view-tee")
         };
         var homeScroll = 0;
         function show(name) {
-          if (name !== "home" && views.home.hidden === false) homeScroll = window.scrollY;
-          views.home.hidden = name !== "home";
-          views.cap.hidden = name !== "cap";
-          views.compare.hidden = name !== "compare";
+          if (name !== "home" && name !== "cover" && views.home.hidden === false) homeScroll = window.scrollY;
+          for (var k in views) views[k].hidden = k !== name;
+          document.body.classList.toggle("cover-on", name === "cover");
           if (name === "home") {
             window.scrollTo(0, homeScroll);
           } else {
             window.scrollTo(0, 0);
           }
         }
+        document.getElementById("coverEnter").addEventListener("click", function () { show("home"); });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-soon]"), function (b) {
+          b.addEventListener("click", function () { show(b.getAttribute("data-soon")); });
+        });
         document.getElementById("heroPill").addEventListener("click", function () { show("cap"); });
         document.getElementById("brandHome").addEventListener("click", function () { show("home"); });
         Array.prototype.forEach.call(document.querySelectorAll("[data-back]"), function (b) {
           b.addEventListener("click", function () { show("home"); });
+        });
+
+
+        /* ---------- Coming soon garments ---------- */
+        var GARMENTS = {
+          arc: { title: "Arc Hoodie", items: [
+            { name: "Grey", img: "assets/arc-grey.webp" },
+            { name: "Navy", img: "assets/arc-navy.webp" },
+            { name: "Charcoal", img: "assets/arc-charcoal.webp" },
+            { name: "Sage", img: "assets/arc-sage.webp" },
+            { name: "Old Rose", img: "assets/arc-rose.webp" },
+            { name: "Baby Blue", img: "assets/arc-babyblue.webp" },
+            { name: "Pink", img: "assets/arc-pink.webp" }
+          ] },
+          hoodie: { title: "Hoodie", items: [
+            { name: "White", img: "assets/fleece-hoodie-white.webp" },
+            { name: "Pale Yellow", img: "assets/fleece-hoodie-paleyellow.webp" },
+            { name: "Navy", img: "assets/fleece-hoodie-navy.webp" },
+            { name: "Baby Blue", img: "assets/fleece-hoodie-babyblue.webp" },
+            { name: "Black", img: "assets/fleece-hoodie-black.webp" },
+            { name: "Olive", img: "assets/fleece-hoodie-olive.webp" }
+          ] },
+          crew: { title: "Crewneck", items: [
+            { name: "Grey", img: "assets/crew-grey.webp" },
+            { name: "White", img: "assets/crew-white.webp" },
+            { name: "Pale Yellow", img: "assets/crew-paleyellow.webp" },
+            { name: "Navy", img: "assets/crew-navy.webp" },
+            { name: "Baby Blue", img: "assets/crew-babyblue.webp" },
+            { name: "Black", img: "assets/crew-black.webp" },
+            { name: "Olive", img: "assets/crew-olive.webp" }
+          ] },
+          tee: { title: "Tee", items: [
+            { name: "White", img: "assets/tee-white.webp" },
+            { name: "Navy", img: "assets/tee-navy.webp" },
+            { name: "Pale Yellow", img: "assets/tee-yellow.webp" },
+            { name: "Olive", img: "assets/tee-olive.webp" },
+            { name: "Baby Blue", img: "assets/tee-babyblue.webp" },
+            { name: "Blush Pink", img: "assets/tee-blush.webp" },
+            { name: "White / Navy", img: "assets/tee-contrast.webp" }
+          ] }
+        };
+        Object.keys(GARMENTS).forEach(function (key) {
+          var g = GARMENTS[key];
+          var img = document.getElementById(key + "Img");
+          var label = document.getElementById(key + "ColourName");
+          var strip = document.getElementById(key + "Thumbs");
+          g.items.forEach(function (it, i) {
+            var b = document.createElement("button");
+            b.className = "thumb";
+            b.setAttribute("aria-label", g.title + " in " + it.name);
+            b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+            var im = document.createElement("img");
+            im.src = it.img;
+            im.alt = "";
+            im.loading = "lazy";
+            b.appendChild(im);
+            b.addEventListener("click", function () {
+              img.src = it.img;
+              img.alt = g.title + " in " + it.name;
+              label.textContent = it.name;
+              Array.prototype.forEach.call(strip.children, function (c, j) {
+                c.setAttribute("aria-pressed", j === i ? "true" : "false");
+              });
+            });
+            strip.appendChild(b);
+          });
         });
 
         /* ---------- Cap ---------- */
