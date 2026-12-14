@@ -168,10 +168,11 @@
         margin-top: 10px;
       }
       .hero img {
-        width: 100%;
+        width: min(88%, 580px);
         height: auto;
         aspect-ratio: 1 / 1;
         display: block;
+        margin: 0 auto;
       }
       .hero-pill {
         position: absolute;
@@ -633,6 +634,16 @@
       }
       .checkout-note { text-align: center; color: var(--ink-soft); font-size: 13px; margin: 10px 0 0; }
 
+      .nav-btn {
+        font-family: "Oswald", sans-serif;
+        font-weight: 500;
+        font-size: 13px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        padding: 10px 6px;
+        min-height: 44px;
+      }
+
       /* ---------- Cover ---------- */
       body.cover-on .site-header, body.cover-on .site-footer { display: none; }
       .cover {
@@ -746,6 +757,7 @@
             <span class="wm-studio" id="wmStudio">Studio</span>
           </span>
         </button>
+        <button class="nav-btn" id="navProducts">Products</button>
         <button class="bag-button" id="bagOpen" aria-label="Open bag">
           <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#111418" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5.5 8h13l-1.1 12.1a1.5 1.5 0 0 1-1.5 1.4H8.1a1.5 1.5 0 0 1-1.5-1.4L5.5 8Z" />
@@ -911,6 +923,45 @@
         <p class="rack-hint">Pull sideways</p>
       </section>
 
+
+      <!-- ============ PRODUCTS ============ -->
+      <section id="view-products" hidden>
+        <button class="back-link" data-back>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          Back
+        </button>
+        <div class="soon" style="margin-top: 26px;">
+          <h2 class="soon-title">Products</h2>
+          <div class="soon-grid">
+            <button class="soon-card" id="productsCap">
+              <img src="assets/cap-01.png" alt="Cap in Two-Tone / Camo" loading="lazy" />
+              <span class="sc-name">Cap</span>
+              <span class="sc-tag">$57</span>
+            </button>
+            <button class="soon-card" data-soon="arc">
+              <img src="assets/arc-grey.webp?v=2" alt="Arc Hoodie in Grey" loading="lazy" />
+              <span class="sc-name">Arc Hoodie</span>
+              <span class="sc-tag">Coming soon</span>
+            </button>
+            <button class="soon-card" data-soon="hoodie">
+              <img src="assets/fleece-hoodie-white.webp?v=2" alt="Hoodie in White" loading="lazy" />
+              <span class="sc-name">Hoodie</span>
+              <span class="sc-tag">Coming soon</span>
+            </button>
+            <button class="soon-card" data-soon="crew">
+              <img src="assets/crew-grey.webp?v=2" alt="Crewneck in Grey" loading="lazy" />
+              <span class="sc-name">Crewneck</span>
+              <span class="sc-tag">Coming soon</span>
+            </button>
+            <button class="soon-card" data-soon="tee">
+              <img src="assets/tee-white.webp?v=3" alt="Tee in White" loading="lazy" />
+              <span class="sc-name">Tee</span>
+              <span class="sc-tag">Coming soon</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ COMPARE ============ -->
       <section id="view-compare" hidden>
         <button class="back-link" id="compareBack">
@@ -1044,7 +1095,8 @@
           arc: document.getElementById("view-arc"),
           hoodie: document.getElementById("view-hoodie"),
           crew: document.getElementById("view-crew"),
-          tee: document.getElementById("view-tee")
+          tee: document.getElementById("view-tee"),
+          products: document.getElementById("view-products")
         };
         var homeScroll = 0;
         var RACKS = {};
@@ -1064,6 +1116,8 @@
           b.addEventListener("click", function () { show(b.getAttribute("data-soon")); });
         });
         document.getElementById("heroPill").addEventListener("click", function () { show("cap"); });
+        document.getElementById("navProducts").addEventListener("click", function () { show("products"); });
+        document.getElementById("productsCap").addEventListener("click", function () { show("cap"); });
         document.getElementById("brandHome").addEventListener("click", function () { show("home"); });
         Array.prototype.forEach.call(document.querySelectorAll("[data-back]"), function (b) {
           b.addEventListener("click", function () { show("home"); });
