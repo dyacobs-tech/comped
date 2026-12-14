@@ -367,19 +367,27 @@
         color: #fff;
       }
 
-      .compare-btn {
-        width: 100%;
-        min-height: 54px;
-        margin-top: 12px;
-        border-radius: 999px;
-        border: 1px solid var(--ink);
-        background: var(--paper);
+      .colour-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .colour-row .option-label { margin: 0; }
+      .compare-link {
+        flex: 0 0 auto;
+        border: none;
+        background: none;
+        padding: 4px 0;
         color: var(--ink);
         font-family: "Oswald", sans-serif;
         font-weight: 600;
-        font-size: 16px;
-        letter-spacing: 0.16em;
+        font-size: 13px;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        cursor: pointer;
       }
 
       /* ---------- Compare view ---------- */
@@ -647,11 +655,13 @@
               <button id="variantStitch" aria-pressed="false">Brim Stitch</button>
             </div>
 
-            <p class="option-label">Colour<span class="option-value" id="capColourName">Two-Tone / Camo</span></p>
+            <div class="colour-row">
+              <p class="option-label">Colour<span class="option-value" id="capColourName">Two-Tone / Camo</span></p>
+              <button class="compare-link" id="compareOpen">Compare</button>
+            </div>
             <p class="option-label">Size<span class="option-value">One size</span></p>
 
             <button class="add-btn" id="capAdd">Add to bag — $55</button>
-            <button class="compare-btn" id="compareOpen">Compare</button>
           </div>
         </div>
       </section>
