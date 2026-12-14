@@ -740,47 +740,6 @@
         margin: 12px 0 0;
       }
       
-      .garment-head { text-align: center; }
-            .rack {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: none;
-        padding: 14px 0 4px;
-        margin-top: 6px;
-      }
-      .rack::-webkit-scrollbar { display: none; }
-      .rack-item {
-        flex: 0 0 76%;
-        scroll-snap-align: center;
-        display: flex;
-        justify-content: center;
-        cursor: pointer;
-      }
-      .rack-item:first-child { margin-left: 12%; }
-      .rack-item:last-child { margin-right: 12%; }
-      .rack-item img {
-        height: min(56vh, 540px);
-        width: auto;
-        max-width: 100%;
-        object-fit: contain;
-        display: block;
-        transition: transform 0.25s ease, opacity 0.25s ease;
-      }
-      .rack-item.off img { transform: scale(0.92); opacity: 0.45; }
-      .rack-name { text-align: center; font-size: 15px; margin: 12px 0 0; min-height: 20px; }
-      .rack-hint {
-        text-align: center;
-        color: var(--ink-soft);
-        font-size: 12px;
-        letter-spacing: 0.08em;
-        margin: 6px 0 0;
-      }
-      @media (min-width: 920px) {
-        .rack-item { flex-basis: 46%; }
-        .rack-item:first-child { margin-left: 27%; }
-        .rack-item:last-child { margin-right: 27%; }
-      }
     </style>
   </head>
   <body class="cover-on">
