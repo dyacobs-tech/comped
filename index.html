@@ -217,7 +217,7 @@
 
       /* ---------- Footer ---------- */
       .site-footer {
-        margin-top: 56px;
+        margin-top: 20px;
         padding: 0 18px calc(22px + var(--bottom-pad));
         text-align: center;
       }
@@ -233,14 +233,14 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 20px;
+        gap: 14px;
         width: 100%;
         min-height: calc(100vh - 40px);
         background: var(--paper);
-        padding: 24px 0;
+        padding: 16px 0;
       }
       .cover-lockup { display: flex; align-items: center; gap: 20px; }
-      .cover-lockup img { height: 92px; width: auto; display: block; }
+      .cover-lockup img { height: 76px; width: auto; display: block; }
       .cover-wm .wm-comped, .cover-wm .wm-studio { font-size: 40px; }
       .cover-enter {
         font-family: "Oswald", sans-serif;
@@ -259,8 +259,9 @@
         margin: 0;
       }
       .cover-study {
-        width: min(420px, calc(100vw - 36px));
-        height: auto;
+        height: min(40vh, 480px);
+        width: auto;
+        max-width: calc(100vw - 36px);
         display: block;
       }
     </style>
