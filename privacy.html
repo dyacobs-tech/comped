@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/png" href="assets/icon-192.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <title>Privacy — Comped Studio</title>
+    <style>
+      @font-face {
+        font-family: "Oswald";
+        src: url("assets/oswald-600.woff2") format("woff2");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Oswald";
+        src: url("assets/oswald-300.woff2") format("woff2");
+        font-weight: 300;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Archivo";
+        src: url("assets/archivo-400.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Archivo";
+        src: url("assets/archivo-500.woff2") format("woff2");
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Archivo";
+        src: url("assets/archivo-600.woff2") format("woff2");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        color-scheme: light;
+        --ink: #111418;
+        --ink-soft: #4a4f57;
+        --line: #e4e4e0;
+        --paper: #ffffff;
+        --bottom-pad: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+
+      * { box-sizing: border-box; }
+      html, body {
+        overflow-x: clip;
+        max-width: 100%;
+      }
+      html { background: var(--paper); }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+        font-size: 15px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: var(--bottom-pad);
+      }
+      img { max-width: 100%; }
+      a { color: var(--ink); }
+
+      /* ---------- Layout ---------- */
+      .page {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 18px;
+      }
+      .privacy-main {
+        min-height: calc(100vh - 40px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 16px 0;
+        text-align: center;
+      }
+      .cover-lockup {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        text-decoration: none;
+      }
+      .cover-lockup img { height: 68px; width: auto; display: block; }
+      .wordmark {
+        display: flex;
+        flex-direction: column;
+        line-height: 1;
+        font-family: "Oswald", "Archivo", sans-serif;
+        text-transform: uppercase;
+        color: var(--ink);
+        text-align: left;
+      }
+      .wordmark .wm-comped {
+        font-weight: 600;
+        font-size: 40px;
+        letter-spacing: 0.01em;
+      }
+      .wordmark .wm-studio {
+        font-weight: 300;
+        font-size: 40px;
+        letter-spacing: 0.3em; /* refined by JS so STUDIO spans COMPED exactly */
+      }
+      .privacy-title {
+        font-family: "Oswald", sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin: 12px 0 0;
+      }
+      .privacy-copy {
+        max-width: 480px;
+        margin: 8px auto 0;
+        text-align: left;
+      }
+      .privacy-copy p { margin: 0 0 14px; }
+      .privacy-copy a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .privacy-back {
+        margin: 10px 0 0;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .privacy-back a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* ---------- Footer ---------- */
+      .site-footer {
+        margin-top: 20px;
+        padding: 0 18px calc(22px + var(--bottom-pad));
+        text-align: center;
+      }
+      .site-footer p {
+        margin: 0;
+        font-size: 12.5px;
+        color: #9a9da3;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="privacy-main">
+        <a class="cover-lockup" href="index.html">
+          <img src="assets/logo-c.png" alt="Comped Studio" width="86" height="92" />
+          <span class="wordmark" aria-hidden="true">
+            <span class="wm-comped" id="wmCompedCover">Comped</span>
+            <span class="wm-studio" id="wmStudioCover">Studio</span>
+          </span>
+        </a>
+        <h1 class="privacy-title">Privacy</h1>
+        <div class="privacy-copy">
+          <p>If you join the waitlist, we collect your email address. We use it only to notify you about the launch of Comped Studio.</p>
+          <p>Your email address is never sold or shared with anyone.</p>
+          <p>You can be removed from the list at any time. Email <a href="mailto:hello@compedstudio.com">hello@compedstudio.com</a> and we will delete your address.</p>
+        </div>
+        <p class="privacy-back"><a href="index.html">Back to Comped Studio</a></p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Comped Studio</p>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------- Wordmark: STUDIO ink edges aligned to COMPED ---------- */
+        function fitWordmark() {
+          fitPair("wmCompedCover", "wmStudioCover");
+        }
+        function fitPair(cId, sId) {
+          var comped = document.getElementById(cId);
+          var studio = document.getElementById(sId);
+          if (!comped || !studio) return;
+          var size = parseFloat(window.getComputedStyle(comped).fontSize) || 23;
+          var canvas = fitWordmark._c || (fitWordmark._c = document.createElement("canvas").getContext("2d"));
+          canvas.font = "600 " + size + "px Oswald";
+          var wC = canvas.measureText("COMPED").width;
+          canvas.font = "300 " + size + "px Oswald";
+          var wS = canvas.measureText("STUDIO").width;
+          var gaps = "STUDIO".length - 1;
+          var ls = (wC - wS) / gaps;
+          if (ls > 0) studio.style.letterSpacing = ls.toFixed(2) + "px";
+        }
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(fitWordmark);
+        }
+        window.addEventListener("load", fitWordmark);
+      })();
+    </script>
+  </body>
+</html>

@@ -185,7 +185,7 @@
         border: 1px solid var(--line);
         border-radius: 999px;
         font-family: inherit;
-        font-size: 15px;
+        font-size: 16px;
         color: var(--ink);
         background: var(--paper);
       }
@@ -215,6 +215,21 @@
         font-size: 15px;
         font-weight: 500;
       }
+      .waitlist-actions {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+      }
+      .waitlist-actions a,
+      .waitlist-actions button {
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
 
       /* ---------- Footer ---------- */
       .site-footer {
@@ -227,6 +242,19 @@
         font-size: 12.5px;
         color: #9a9da3;
       }
+      .site-footer .footer-links {
+        margin: 0 0 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+      }
+      .site-footer a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .site-footer a:hover { color: var(--ink); }
 
       /* ---------- Cover ---------- */
       .cover {
@@ -318,12 +346,22 @@
             <button class="waitlist-btn" id="waitlistBtn" type="submit">Notify me</button>
           </form>
           <p class="waitlist-msg" id="waitlistMsg" role="status" aria-live="polite"></p>
-          <p class="waitlist-success" id="waitlistSuccess" hidden>You&rsquo;re on the list.</p>
+          <div id="waitlistSuccess" hidden>
+            <p class="waitlist-success">You&rsquo;re on the list.</p>
+            <div class="waitlist-actions">
+              <a href="https://www.instagram.com/compedstudio" target="_blank" rel="noopener">@compedstudio</a>
+              <button type="button" id="waitlistShare">Share</button>
+            </div>
+          </div>
         </div>
       </div>
     </main>
 
     <footer class="site-footer">
+      <p class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="mailto:hello@compedstudio.com">Contact</a>
+      </p>
       <p>© 2026 Comped Studio</p>
     </footer>
 
@@ -391,6 +429,23 @@
             wlError("Something went wrong — try again.");
           });
         });
+
+        /* ---------- Share (thank-you screen) ---------- */
+        var wlShare = document.getElementById("waitlistShare");
+        if (wlShare) {
+          wlShare.addEventListener("click", function () {
+            var shareUrl = "https://compedstudio.com/";
+            if (navigator.share) {
+              navigator.share({ title: "Comped Studio", url: shareUrl }).catch(function () {});
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(shareUrl).then(function () {
+                var original = wlShare.textContent;
+                wlShare.textContent = "Link copied";
+                setTimeout(function () { wlShare.textContent = original; }, 2000);
+              }).catch(function () {});
+            }
+          });
+        }
       })();
     </script>
   </body>
