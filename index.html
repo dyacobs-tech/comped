@@ -151,11 +151,6 @@
         41.333% { opacity: 0; }
         100% { opacity: 0; }
       }
-      @media (prefers-reduced-motion: reduce) {
-        .stage-study { animation: none; }
-        .stage-study:not(:first-child) { opacity: 0; }
-      }
-
       /* ---------- Veil: UI over the image ---------- */
       .veil {
         position: relative;
@@ -417,16 +412,13 @@
           document.documentElement.setAttribute("data-room", room);
           if (metaTheme) metaTheme.setAttribute("content", roomBg[room]);
         }
-        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (!reduceMotion) {
-          var cycleRooms = function () {
-            setTimeout(function () { setRoom("yellow"); }, 3600);
-            setTimeout(function () { setRoom("navy"); }, 8600);
-            setTimeout(function () { setRoom("black"); }, 13600);
-          };
-          cycleRooms();
-          setInterval(cycleRooms, 15000);
-        }
+        var cycleRooms = function () {
+          setTimeout(function () { setRoom("yellow"); }, 3600);
+          setTimeout(function () { setRoom("navy"); }, 8600);
+          setTimeout(function () { setRoom("black"); }, 13600);
+        };
+        cycleRooms();
+        setInterval(cycleRooms, 15000);
 
         /* ---------- Waitlist ---------- */
         var wlForm = document.getElementById("waitlistForm");
