@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-room="black">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
+    <meta name="theme-color" id="metaThemeColor" content="#16171b" />
     <link rel="icon" type="image/png" href="assets/icon-192.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-    <link rel="preload" as="image" href="assets/study-02-yellow.webp" />
+    <link rel="preload" as="image" href="assets/study-01-black.webp" />
     <title>Comped Studio</title>
     <style>
       @font-face {
@@ -47,11 +48,45 @@
 
       :root {
         color-scheme: light;
-        --ink: #111418;
-        --ink-soft: #4a4f57;
-        --line: #e4e4e0;
-        --paper: #ffffff;
         --bottom-pad: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+
+      /* ---------- Rooms: page tone + UI ink per study ---------- */
+      html[data-room="black"] {
+        --room-bg: #16171b;
+        --room-fg: #f4f1ea;
+        --room-soft: rgba(244, 241, 234, 0.68);
+        --room-line: rgba(244, 241, 234, 0.42);
+        --room-field-bg: rgba(10, 11, 14, 0.55);
+        --room-field-fg: #f4f1ea;
+        --room-btn-bg: #f4f1ea;
+        --room-btn-fg: #141519;
+        --room-error: #ffa198;
+        --room-logo-filter: invert(1);
+      }
+      html[data-room="yellow"] {
+        --room-bg: #d2a63e;
+        --room-fg: #1c1503;
+        --room-soft: rgba(28, 21, 3, 0.64);
+        --room-line: rgba(28, 21, 3, 0.38);
+        --room-field-bg: rgba(255, 251, 238, 0.88);
+        --room-field-fg: #1c1503;
+        --room-btn-bg: #1c1503;
+        --room-btn-fg: #f6e7bd;
+        --room-error: #9c1a10;
+        --room-logo-filter: none;
+      }
+      html[data-room="navy"] {
+        --room-bg: #1e2946;
+        --room-fg: #edf0f8;
+        --room-soft: rgba(237, 240, 248, 0.68);
+        --room-line: rgba(237, 240, 248, 0.42);
+        --room-field-bg: rgba(7, 10, 20, 0.55);
+        --room-field-fg: #edf0f8;
+        --room-btn-bg: #edf0f8;
+        --room-btn-fg: #131c33;
+        --room-error: #ffa198;
+        --room-logo-filter: invert(1);
       }
 
       * { box-sizing: border-box; }
@@ -59,16 +94,17 @@
         overflow-x: clip;
         max-width: 100%;
       }
-      html { background: var(--paper); }
+      html { background: var(--room-bg); transition: background-color 1.2s linear; }
       body {
         margin: 0;
-        background: var(--paper);
-        color: var(--ink);
+        background: var(--room-bg);
+        color: var(--room-fg);
         font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
         font-size: 15px;
         line-height: 1.5;
         -webkit-font-smoothing: antialiased;
         padding-bottom: var(--bottom-pad);
+        transition: background-color 1.2s linear, color 1.2s linear;
       }
       img { max-width: 100%; }
       button {
@@ -80,42 +116,80 @@
         padding: 0;
       }
       [hidden] { display: none !important; }
-      /* ---------- Header ---------- */
-      .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 40;
-        background: var(--paper);
-        border-bottom: 1px solid var(--line);
+
+      /* ---------- Full-bleed stage ---------- */
+      .stage {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background: var(--room-bg);
+        transition: background-color 1.2s linear;
       }
-      .header-inner {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 12px 18px;
+      .stage-study {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        opacity: 0;
+        animation: cover-fade 15s linear infinite;
+      }
+      .stage-study.s-black { object-position: 50% 40%; }
+      .stage-study.s-yellow { object-position: 50% 15%; }
+      .stage-study.s-navy { object-position: 50% 30%; }
+      .stage-study:first-child {
+        opacity: 1;
+        animation-delay: -2s;
+      }
+      .stage-study:nth-child(2) { animation-delay: 3s; }
+      .stage-study:nth-child(3) { animation-delay: 8s; }
+      @keyframes cover-fade {
+        0% { opacity: 0; }
+        8% { opacity: 1; }
+        33.333% { opacity: 1; }
+        41.333% { opacity: 0; }
+        100% { opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .stage-study { animation: none; }
+        .stage-study:not(:first-child) { opacity: 0; }
+      }
+
+      /* ---------- Veil: UI over the image ---------- */
+      .veil {
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
+        min-height: 100dvh;
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        padding: 26px 18px 20px;
       }
-      .brand {
+      .veil-top {
         display: flex;
+        flex-direction: column;
         align-items: center;
         gap: 12px;
-        min-height: 48px;
-        text-align: left;
       }
-      .brand img {
-        height: 46px;
-        width: auto;
-        display: block;
+      .veil-bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
       }
+
+      /* ---------- Wordmark (verbatim lockup; colour flips per room) ---------- */
       .wordmark {
         display: flex;
         flex-direction: column;
         line-height: 1;
         font-family: "Oswald", "Archivo", sans-serif;
         text-transform: uppercase;
-        color: var(--ink);
+        color: var(--room-fg);
+        transition: color 1.2s linear;
       }
       .wordmark .wm-comped {
         font-weight: 600;
@@ -127,51 +201,43 @@
         font-size: 23px;
         letter-spacing: 0.3em; /* refined by JS so STUDIO spans COMPED exactly */
       }
-      .bag-button {
-        position: relative;
-        min-width: 48px;
-        min-height: 48px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 999px;
+      .cover-lockup { display: flex; align-items: center; gap: 20px; }
+      .cover-lockup img {
+        height: 68px;
+        width: auto;
+        display: block;
+        filter: var(--room-logo-filter);
+        transition: filter 1.2s linear;
       }
-      .bag-button svg { display: block; }
-      .bag-count {
-        position: absolute;
-        top: 2px;
-        right: 0;
-        min-width: 19px;
-        height: 19px;
-        padding: 0 5px;
-        border-radius: 999px;
-        background: var(--ink);
-        color: #fff;
-        font-size: 11px;
-        font-weight: 600;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+      .cover-wm .wm-comped, .cover-wm .wm-studio { font-size: 40px; }
+      .cover-enter {
+        font-family: "Oswald", sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: var(--room-soft);
+        transition: color 1.2s linear;
       }
-      .bag-count:empty { display: none; }
-
-      /* ---------- Layout ---------- */
-      .page {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 0 18px;
+      .cover-line {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--room-fg);
+        margin: 0 0 26px;
+        transition: color 1.2s linear;
       }
 
       /* ---------- Waitlist ---------- */
       .waitlist {
-        margin: 46px auto 0;
-        max-width: 480px;
+        width: min(480px, calc(100vw - 36px));
+        margin: 0 auto;
         text-align: center;
       }
       .waitlist-copy {
         margin: 0 0 16px;
         font-size: 15px;
-        color: var(--ink);
+        color: var(--room-fg);
+        transition: color 1.2s linear;
       }
       .waitlist-form {
         display: flex;
@@ -182,38 +248,44 @@
         min-width: 0;
         min-height: 48px;
         padding: 12px 18px;
-        border: 1px solid var(--line);
+        border: 1px solid var(--room-line);
         border-radius: 999px;
         font-family: inherit;
         font-size: 16px;
-        color: var(--ink);
-        background: var(--paper);
+        color: var(--room-field-fg);
+        background: var(--room-field-bg);
+        transition: background-color 1.2s linear, color 1.2s linear, border-color 1.2s linear;
       }
-      .waitlist-input::placeholder { color: #9a9da3; }
-      .waitlist-input:focus { outline: none; border-color: var(--ink); }
+      .waitlist-input::placeholder { color: var(--room-soft); }
+      .waitlist-input:focus { outline: none; border-color: var(--room-fg); }
       .waitlist-btn {
         flex: 0 0 auto;
         min-height: 48px;
         padding: 12px 24px;
         border-radius: 999px;
-        background: var(--ink);
-        color: #fff;
+        background: var(--room-btn-bg);
+        color: var(--room-btn-fg);
         font-family: inherit;
         font-weight: 600;
         font-size: 15px;
         white-space: nowrap;
+        transition: background-color 1.2s linear, color 1.2s linear, opacity 0.2s linear;
       }
-      .waitlist-btn:disabled { background: #c9cbce; cursor: wait; }
+      .waitlist-btn:disabled { opacity: 0.55; cursor: wait; }
       .waitlist-msg {
         margin: 12px 0 0;
         font-size: 13.5px;
         min-height: 1.4em;
+        color: var(--room-fg);
+        transition: color 1.2s linear;
       }
-      .waitlist-msg.error { color: #b3261e; }
+      .waitlist-msg.error { color: var(--room-error); }
       .waitlist-success {
         margin: 0;
         font-size: 15px;
         font-weight: 500;
+        color: var(--room-fg);
+        transition: color 1.2s linear;
       }
       .waitlist-actions {
         margin-top: 14px;
@@ -224,23 +296,24 @@
       }
       .waitlist-actions a,
       .waitlist-actions button {
-        color: var(--ink);
+        color: var(--room-fg);
         font-size: 14px;
         font-weight: 500;
         text-decoration: underline;
         text-underline-offset: 3px;
+        transition: color 1.2s linear;
       }
 
       /* ---------- Footer ---------- */
       .site-footer {
-        margin-top: 20px;
-        padding: 0 18px calc(22px + var(--bottom-pad));
+        margin-top: 26px;
         text-align: center;
       }
       .site-footer p {
         margin: 0;
         font-size: 12.5px;
-        color: #9a9da3;
+        color: var(--room-soft);
+        transition: color 1.2s linear;
       }
       .site-footer .footer-links {
         margin: 0 0 6px;
@@ -254,77 +327,28 @@
         text-decoration: underline;
         text-underline-offset: 3px;
       }
-      .site-footer a:hover { color: var(--ink); }
+      .site-footer a:hover { color: var(--room-fg); }
 
-      /* ---------- Cover ---------- */
-      .cover {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        width: 100%;
-        min-height: calc(100vh - 40px);
-        background: var(--paper);
-        padding: 16px 0;
-      }
-      .cover-lockup { display: flex; align-items: center; gap: 20px; }
-      .cover-lockup img { height: 68px; width: auto; display: block; }
-      .cover-wm .wm-comped, .cover-wm .wm-studio { font-size: 40px; }
-      .cover-enter {
-        font-family: "Oswald", sans-serif;
-        font-weight: 500;
-        font-size: 14px;
-        letter-spacing: 0.34em;
-        text-transform: uppercase;
-        color: var(--ink-soft);
-      }
-
-      .cover .waitlist { width: min(480px, calc(100vw - 36px)); margin: 0 auto; }
-      .cover-line {
-        font-size: 15px;
-        font-weight: 700;
-        color: #000000;
-        margin: 0;
-      }
-      .cover-study-stack {
-        position: relative;
-        height: min(54vh, 620px);
-        aspect-ratio: 1280 / 1920;
-        max-width: calc(100vw - 36px);
-      }
-      .cover-study {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        opacity: 0;
-        animation: cover-fade 15s linear infinite;
-      }
-      .cover-study:first-child {
-        opacity: 1;
-        animation-delay: -2s;
-      }
-      .cover-study:nth-child(2) { animation-delay: 3s; }
-      .cover-study:nth-child(3) { animation-delay: 8s; }
-      @keyframes cover-fade {
-        0% { opacity: 0; }
-        8% { opacity: 1; }
-        33.333% { opacity: 1; }
-        41.333% { opacity: 0; }
-        100% { opacity: 0; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .cover-study { animation: none; }
-        .cover-study:not(:first-child) { opacity: 0; }
+      /* Short landscape screens: tighten the top lockup so caps stay clear */
+      @media (max-height: 700px) and (min-width: 700px) {
+        .veil { padding-top: 18px; }
+        .veil-top { gap: 8px; }
+        .cover-lockup img { height: 46px; }
+        .cover-wm .wm-comped, .cover-wm .wm-studio { font-size: 27px; }
+        .cover-line { margin-bottom: 16px; }
+        .site-footer { margin-top: 16px; }
       }
     </style>
   </head>
   <body>
-    <main class="page">
-      <div class="cover">
+    <div class="stage" aria-hidden="true">
+      <img class="stage-study s-black" src="assets/study-01-black.webp" alt="" width="1280" height="1920" fetchpriority="high" />
+      <img class="stage-study s-yellow" src="assets/study-02-yellow.webp" alt="" width="1280" height="1920" />
+      <img class="stage-study s-navy" src="assets/study-03-navy.webp" alt="" width="1280" height="1920" />
+    </div>
+
+    <main class="veil">
+      <div class="veil-top">
         <span class="cover-lockup">
           <img src="assets/logo-c.png" alt="Comped Studio" width="86" height="92" />
           <span class="wordmark cover-wm" aria-hidden="true">
@@ -333,37 +357,35 @@
           </span>
         </span>
         <span class="cover-enter">Coming Soon</span>
+      </div>
+
+      <div class="veil-bottom">
         <p class="cover-line">A study in color.</p>
-        <div class="cover-study-stack">
-          <img class="cover-study" src="assets/study-01-black.webp" alt="" width="1280" height="1920" fetchpriority="high" />
-          <img class="cover-study" src="assets/study-02-yellow.webp" alt="" width="1280" height="1920" loading="lazy" />
-          <img class="cover-study" src="assets/study-03-navy.webp" alt="" width="1280" height="1920" loading="lazy" />
-        </div>
         <div class="waitlist" id="waitlist">
-          <p class="waitlist-copy">Receive the first shopping notice.</p>
+          <p class="waitlist-copy">You&rsquo;re expected.</p>
           <form class="waitlist-form" id="waitlistForm" novalidate>
             <input class="waitlist-input" id="waitlistEmail" type="email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address" />
-            <button class="waitlist-btn" id="waitlistBtn" type="submit">Notify me</button>
+            <button class="waitlist-btn" id="waitlistBtn" type="submit">Request entry</button>
           </form>
           <p class="waitlist-msg" id="waitlistMsg" role="status" aria-live="polite"></p>
           <div id="waitlistSuccess" hidden>
-            <p class="waitlist-success">You&rsquo;re on the list.</p>
+            <p class="waitlist-success">It&rsquo;s been taken care of.</p>
             <div class="waitlist-actions">
               <a href="https://www.instagram.com/compedstudio" target="_blank" rel="noopener">@compedstudio</a>
               <button type="button" id="waitlistShare">Share</button>
             </div>
           </div>
         </div>
+
+        <footer class="site-footer">
+          <p class="footer-links">
+            <a href="privacy.html">Privacy</a>
+            <a href="mailto:hello@compedstudio.com">Contact</a>
+          </p>
+          <p>© 2026 Comped Studio</p>
+        </footer>
       </div>
     </main>
-
-    <footer class="site-footer">
-      <p class="footer-links">
-        <a href="privacy.html">Privacy</a>
-        <a href="mailto:hello@compedstudio.com">Contact</a>
-      </p>
-      <p>© 2026 Comped Studio</p>
-    </footer>
 
     <script>
       (function () {
@@ -392,6 +414,26 @@
           document.fonts.ready.then(fitWordmark);
         }
         window.addEventListener("load", fitWordmark);
+
+        /* ---------- Room tone: follows the study crossfade ----------
+           Crossfades centre at ~3.6s / 8.6s / 13.6s of each 15s cycle
+           (first study is phase-shifted -2s, as in the CSS above). */
+        var roomBg = { black: "#16171b", yellow: "#d2a63e", navy: "#1e2946" };
+        var metaTheme = document.getElementById("metaThemeColor");
+        function setRoom(room) {
+          document.documentElement.setAttribute("data-room", room);
+          if (metaTheme) metaTheme.setAttribute("content", roomBg[room]);
+        }
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduceMotion) {
+          var cycleRooms = function () {
+            setTimeout(function () { setRoom("yellow"); }, 3600);
+            setTimeout(function () { setRoom("navy"); }, 8600);
+            setTimeout(function () { setRoom("black"); }, 13600);
+          };
+          cycleRooms();
+          setInterval(cycleRooms, 15000);
+        }
 
         /* ---------- Waitlist ---------- */
         var wlForm = document.getElementById("waitlistForm");
