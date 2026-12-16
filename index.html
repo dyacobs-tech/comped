@@ -6,6 +6,7 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/png" href="assets/icon-192.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="assets/study-02-yellow.webp" />
     <title>Comped Studio</title>
     <style>
       @font-face {
@@ -258,11 +259,38 @@
         color: #000000;
         margin: 0;
       }
-      .cover-study {
+      .cover-study-stack {
+        position: relative;
         height: min(54vh, 620px);
-        width: auto;
+        aspect-ratio: 1280 / 1920;
         max-width: calc(100vw - 36px);
+      }
+      .cover-study {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
         display: block;
+        opacity: 0;
+        animation: cover-fade 15s linear infinite;
+      }
+      .cover-study:first-child {
+        opacity: 1;
+        animation-delay: -2s;
+      }
+      .cover-study:nth-child(2) { animation-delay: 3s; }
+      .cover-study:nth-child(3) { animation-delay: 8s; }
+      @keyframes cover-fade {
+        0% { opacity: 0; }
+        8% { opacity: 1; }
+        33.333% { opacity: 1; }
+        41.333% { opacity: 0; }
+        100% { opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cover-study { animation: none; }
+        .cover-study:not(:first-child) { opacity: 0; }
       }
     </style>
   </head>
@@ -278,7 +306,11 @@
         </span>
         <span class="cover-enter">Coming Soon</span>
         <p class="cover-line">A study in color.</p>
-        <img class="cover-study" src="assets/study-01-black.webp" alt="" width="1280" height="1920" />
+        <div class="cover-study-stack">
+          <img class="cover-study" src="assets/study-01-black.webp" alt="" width="1280" height="1920" fetchpriority="high" />
+          <img class="cover-study" src="assets/study-02-yellow.webp" alt="" width="1280" height="1920" loading="lazy" />
+          <img class="cover-study" src="assets/study-03-navy.webp" alt="" width="1280" height="1920" loading="lazy" />
+        </div>
         <div class="waitlist" id="waitlist">
           <p class="waitlist-copy">Receive the first shopping notice.</p>
           <form class="waitlist-form" id="waitlistForm" novalidate>
