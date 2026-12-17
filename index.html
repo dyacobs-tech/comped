@@ -51,16 +51,14 @@
         --bottom-pad: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
 
-      /* ---------- Rooms: page tone + UI ink per study ---------- */
+      /* ---------- Rooms: page tone + UI ink per study ----------
+         Ink flips WITH the image in the same instant (hard cut).
+         No transitions anywhere: a mid-fade frame is a bug. */
       html[data-room="black"] {
         --room-bg: #16171b;
         --room-fg: #f4f1ea;
         --room-soft: rgba(244, 241, 234, 0.68);
-        --room-line: rgba(244, 241, 234, 0.42);
-        --room-field-bg: rgba(10, 11, 14, 0.55);
-        --room-field-fg: #f4f1ea;
-        --room-btn-bg: #f4f1ea;
-        --room-btn-fg: #141519;
+        --room-line: rgba(244, 241, 234, 0.55);
         --room-error: #ffa198;
         --room-logo-filter: invert(1);
       }
@@ -68,11 +66,7 @@
         --room-bg: #d2a63e;
         --room-fg: #1c1503;
         --room-soft: rgba(28, 21, 3, 0.64);
-        --room-line: rgba(28, 21, 3, 0.38);
-        --room-field-bg: rgba(255, 251, 238, 0.88);
-        --room-field-fg: #1c1503;
-        --room-btn-bg: #1c1503;
-        --room-btn-fg: #f6e7bd;
+        --room-line: rgba(28, 21, 3, 0.5);
         --room-error: #9c1a10;
         --room-logo-filter: none;
       }
@@ -80,13 +74,17 @@
         --room-bg: #1e2946;
         --room-fg: #edf0f8;
         --room-soft: rgba(237, 240, 248, 0.68);
-        --room-line: rgba(237, 240, 248, 0.42);
-        --room-field-bg: rgba(7, 10, 20, 0.55);
-        --room-field-fg: #edf0f8;
-        --room-btn-bg: #edf0f8;
-        --room-btn-fg: #131c33;
+        --room-line: rgba(237, 240, 248, 0.55);
         --room-error: #ffa198;
         --room-logo-filter: invert(1);
+      }
+      html[data-room="olive"] {
+        --room-bg: #565a3e;
+        --room-fg: #232a18;
+        --room-soft: rgba(35, 42, 24, 0.72);
+        --room-line: rgba(35, 42, 24, 0.6);
+        --room-error: #8f1d10;
+        --room-logo-filter: none;
       }
 
       * { box-sizing: border-box; }
@@ -94,7 +92,7 @@
         overflow-x: clip;
         max-width: 100%;
       }
-      html { background: var(--room-bg); transition: background-color 1.2s linear; }
+      html { background: var(--room-bg); }
       body {
         margin: 0;
         background: var(--room-bg);
@@ -104,7 +102,6 @@
         line-height: 1.5;
         -webkit-font-smoothing: antialiased;
         padding-bottom: var(--bottom-pad);
-        transition: background-color 1.2s linear, color 1.2s linear;
       }
       img { max-width: 100%; }
       button {
@@ -117,13 +114,12 @@
       }
       [hidden] { display: none !important; }
 
-      /* ---------- Full-bleed stage ---------- */
+      /* ---------- Full-bleed stage: hard cuts only ---------- */
       .stage {
         position: fixed;
         inset: 0;
         z-index: 0;
         background: var(--room-bg);
-        transition: background-color 1.2s linear;
       }
       .stage-study {
         position: absolute;
@@ -133,24 +129,17 @@
         object-fit: cover;
         display: block;
         opacity: 0;
-        animation: cover-fade 15s linear infinite;
+        visibility: hidden;
+      }
+      .stage-study.is-active {
+        opacity: 1;
+        visibility: visible;
       }
       .stage-study.s-black { object-position: 50% 40%; }
       .stage-study.s-yellow { object-position: 50% 15%; }
       .stage-study.s-navy { object-position: 50% 30%; }
-      .stage-study:first-child {
-        opacity: 1;
-        animation-delay: -2s;
-      }
-      .stage-study:nth-child(2) { animation-delay: 3s; }
-      .stage-study:nth-child(3) { animation-delay: 8s; }
-      @keyframes cover-fade {
-        0% { opacity: 0; }
-        8% { opacity: 1; }
-        33.333% { opacity: 1; }
-        41.333% { opacity: 0; }
-        100% { opacity: 0; }
-      }
+      .stage-study.s-olive { object-position: 50% 32%; }
+
       /* ---------- Veil: UI over the image ---------- */
       .veil {
         position: relative;
@@ -167,7 +156,6 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 12px;
       }
       .veil-bottom {
         display: flex;
@@ -184,7 +172,6 @@
         font-family: "Oswald", "Archivo", sans-serif;
         text-transform: uppercase;
         color: var(--room-fg);
-        transition: color 1.2s linear;
       }
       .wordmark .wm-comped {
         font-weight: 600;
@@ -202,27 +189,16 @@
         width: auto;
         display: block;
         filter: var(--room-logo-filter);
-        transition: filter 1.2s linear;
       }
       .cover-wm .wm-comped, .cover-wm .wm-studio { font-size: 40px; }
-      .cover-enter {
-        font-family: "Oswald", sans-serif;
-        font-weight: 500;
-        font-size: 14px;
-        letter-spacing: 0.34em;
-        text-transform: uppercase;
-        color: var(--room-soft);
-        transition: color 1.2s linear;
-      }
       .cover-line {
         font-size: 15px;
         font-weight: 700;
         color: var(--room-fg);
         margin: 0 0 26px;
-        transition: color 1.2s linear;
       }
 
-      /* ---------- Waitlist ---------- */
+      /* ---------- Waitlist: editorial underlined field + arrow ---------- */
       .waitlist {
         width: min(480px, calc(100vw - 36px));
         margin: 0 auto;
@@ -230,35 +206,36 @@
       }
       .waitlist-form {
         display: flex;
-        gap: 10px;
+        align-items: stretch;
+        gap: 6px;
+        border-bottom: 1px solid var(--room-line);
       }
+      .waitlist-form:focus-within { border-bottom-color: var(--room-fg); }
       .waitlist-input {
         flex: 1 1 auto;
         min-width: 0;
         min-height: 48px;
-        padding: 12px 18px;
-        border: 1px solid var(--room-line);
-        border-radius: 999px;
+        padding: 12px 2px;
+        border: none;
+        border-radius: 0;
         font-family: inherit;
         font-size: 16px;
-        color: var(--room-field-fg);
-        background: var(--room-field-bg);
-        transition: background-color 1.2s linear, color 1.2s linear, border-color 1.2s linear;
+        letter-spacing: 0.02em;
+        color: var(--room-fg);
+        background: transparent;
       }
       .waitlist-input::placeholder { color: var(--room-soft); }
-      .waitlist-input:focus { outline: none; border-color: var(--room-fg); }
+      .waitlist-input:focus { outline: none; }
       .waitlist-btn {
         flex: 0 0 auto;
+        min-width: 48px;
         min-height: 48px;
-        padding: 12px 24px;
-        border-radius: 999px;
-        background: var(--room-btn-bg);
-        color: var(--room-btn-fg);
-        font-family: inherit;
-        font-weight: 600;
-        font-size: 15px;
+        padding: 0 2px 0 10px;
+        background: none;
+        color: var(--room-fg);
+        font-size: 24px;
+        line-height: 1;
         white-space: nowrap;
-        transition: background-color 1.2s linear, color 1.2s linear, opacity 0.2s linear;
       }
       .waitlist-btn:disabled { opacity: 0.55; cursor: wait; }
       .waitlist-msg {
@@ -266,7 +243,6 @@
         font-size: 13.5px;
         min-height: 1.4em;
         color: var(--room-fg);
-        transition: color 1.2s linear;
       }
       .waitlist-msg.error { color: var(--room-error); }
       .waitlist-success {
@@ -274,7 +250,6 @@
         font-size: 15px;
         font-weight: 500;
         color: var(--room-fg);
-        transition: color 1.2s linear;
       }
       .waitlist-actions {
         margin-top: 14px;
@@ -290,19 +265,38 @@
         font-weight: 500;
         text-decoration: underline;
         text-underline-offset: 3px;
-        transition: color 1.2s linear;
+      }
+
+      /* ---------- Colour swatches ---------- */
+      .swatches {
+        margin-top: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+      }
+      .swatch {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--sw);
+        border: 1px solid var(--room-soft);
+        padding: 0;
+      }
+      .swatch.is-active {
+        outline: 1px solid var(--room-fg);
+        outline-offset: 3px;
       }
 
       /* ---------- Footer ---------- */
       .site-footer {
-        margin-top: 26px;
+        margin-top: 22px;
         text-align: center;
       }
       .site-footer p {
         margin: 0;
         font-size: 12.5px;
         color: var(--room-soft);
-        transition: color 1.2s linear;
       }
       .site-footer .footer-links {
         margin: 0 0 6px;
@@ -321,19 +315,20 @@
       /* Short landscape screens: tighten the top lockup so caps stay clear */
       @media (max-height: 700px) and (min-width: 700px) {
         .veil { padding-top: 18px; }
-        .veil-top { gap: 8px; }
         .cover-lockup img { height: 46px; }
         .cover-wm .wm-comped, .cover-wm .wm-studio { font-size: 27px; }
         .cover-line { margin-bottom: 16px; }
-        .site-footer { margin-top: 16px; }
+        .site-footer { margin-top: 14px; }
+        .swatches { margin-top: 16px; }
       }
     </style>
   </head>
   <body>
     <div class="stage" aria-hidden="true">
-      <img class="stage-study s-black" src="assets/study-01-black.webp" alt="" width="1280" height="1920" fetchpriority="high" />
+      <img class="stage-study s-black is-active" src="assets/study-01-black.webp" alt="" width="1280" height="1920" fetchpriority="high" />
       <img class="stage-study s-yellow" src="assets/study-02-yellow.webp" alt="" width="1280" height="1920" />
       <img class="stage-study s-navy" src="assets/study-03-navy.webp" alt="" width="1280" height="1920" />
+      <img class="stage-study s-olive" src="assets/study-04-olive.webp" alt="" width="1280" height="1920" />
     </div>
 
     <main class="veil">
@@ -345,7 +340,6 @@
             <span class="wm-studio" id="wmStudioCover">Studio</span>
           </span>
         </span>
-        <span class="cover-enter">Coming Soon</span>
       </div>
 
       <div class="veil-bottom">
@@ -353,7 +347,7 @@
         <div class="waitlist" id="waitlist">
           <form class="waitlist-form" id="waitlistForm" novalidate>
             <input class="waitlist-input" id="waitlistEmail" type="email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address" />
-            <button class="waitlist-btn" id="waitlistBtn" type="submit">Join</button>
+            <button class="waitlist-btn" id="waitlistBtn" type="submit" aria-label="Join">&rarr;</button>
           </form>
           <p class="waitlist-msg" id="waitlistMsg" role="status" aria-live="polite"></p>
           <div id="waitlistSuccess" hidden>
@@ -363,6 +357,13 @@
               <button type="button" id="waitlistShare">Share</button>
             </div>
           </div>
+        </div>
+
+        <div class="swatches" role="group" aria-label="Color">
+          <button type="button" class="swatch is-active" data-room-btn="black" style="--sw:#16171b" aria-label="Black" aria-pressed="true"></button>
+          <button type="button" class="swatch" data-room-btn="yellow" style="--sw:#d2a63e" aria-label="Yellow" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-room-btn="navy" style="--sw:#1e2946" aria-label="Navy" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-room-btn="olive" style="--sw:#565a3e" aria-label="Olive" aria-pressed="false"></button>
         </div>
 
         <footer class="site-footer">
@@ -404,22 +405,56 @@
         }
         window.addEventListener("load", fitWordmark);
 
-        /* ---------- Room tone: follows the study crossfade ----------
-           Crossfades centre at ~3.6s / 8.6s / 13.6s of each 15s cycle
-           (first study is phase-shifted -2s, as in the CSS above). */
-        var roomBg = { black: "#16171b", yellow: "#d2a63e", navy: "#1e2946" };
+        /* ---------- Rooms: cinematic hard cuts ----------
+           Image, page tone, ink and swatch state all switch in the
+           same tick. No crossfade, no colour transition — the old
+           fade superimposed two faces and left black ink sitting on
+           the navy room for over a second. */
+        var rooms = ["black", "yellow", "navy", "olive"];
+        var roomBg = { black: "#16171b", yellow: "#d2a63e", navy: "#1e2946", olive: "#565a3e" };
         var metaTheme = document.getElementById("metaThemeColor");
-        function setRoom(room) {
+        var studies = document.querySelectorAll(".stage-study");
+        var swatches = document.querySelectorAll("[data-room-btn]");
+        var current = 0;
+        var timer = null;
+
+        function setRoom(index) {
+          current = index;
+          var room = rooms[index];
           document.documentElement.setAttribute("data-room", room);
           if (metaTheme) metaTheme.setAttribute("content", roomBg[room]);
+          for (var i = 0; i < studies.length; i++) {
+            studies[i].classList.toggle("is-active", i === index);
+          }
+          for (var j = 0; j < swatches.length; j++) {
+            var on = swatches[j].getAttribute("data-room-btn") === room;
+            swatches[j].classList.toggle("is-active", on);
+            swatches[j].setAttribute("aria-pressed", on ? "true" : "false");
+          }
         }
-        var cycleRooms = function () {
-          setTimeout(function () { setRoom("yellow"); }, 3600);
-          setTimeout(function () { setRoom("navy"); }, 8600);
-          setTimeout(function () { setRoom("black"); }, 13600);
-        };
-        cycleRooms();
-        setInterval(cycleRooms, 15000);
+        function startCycle() {
+          stopCycle();
+          timer = setInterval(function () {
+            setRoom((current + 1) % rooms.length);
+          }, 5000);
+        }
+        function stopCycle() {
+          if (timer) { clearInterval(timer); timer = null; }
+        }
+        for (var k = 0; k < swatches.length; k++) {
+          swatches[k].addEventListener("click", function () {
+            var idx = rooms.indexOf(this.getAttribute("data-room-btn"));
+            if (idx >= 0) {
+              setRoom(idx);
+              startCycle(); /* rotation resumes from the chosen room */
+            }
+          });
+        }
+        /* ?room=<name> opens on that room (verification / shared links) */
+        var wanted = new URLSearchParams(window.location.search).get("room");
+        var wantedIdx = rooms.indexOf(wanted);
+        if (wantedIdx >= 0) setRoom(wantedIdx);
+        startCycle();
 
         /* ---------- Waitlist ---------- */
         var wlForm = document.getElementById("waitlistForm");
