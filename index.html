@@ -80,11 +80,11 @@
       }
       html[data-room="olive"] {
         --room-bg: #565a3e;
-        --room-fg: #232a18;
-        --room-soft: rgba(35, 42, 24, 0.72);
-        --room-line: rgba(35, 42, 24, 0.6);
-        --room-error: #8f1d10;
-        --room-logo-filter: none;
+        --room-fg: #f4f2e9;
+        --room-soft: rgba(244, 242, 233, 0.72);
+        --room-line: rgba(244, 242, 233, 0.55);
+        --room-error: #ffb0a5;
+        --room-logo-filter: invert(1);
       }
 
       * { box-sizing: border-box; }
@@ -139,6 +139,20 @@
       .stage-study.s-yellow { object-position: 50% 15%; }
       .stage-study.s-navy { object-position: 50% 30%; }
       .stage-study.s-olive { object-position: 50% 32%; }
+
+      /* ---------- Scrim: olive-only edge darkening ----------
+         Olive is the one mixed-tone room (bright roof, dark jacket).
+         A soft dark edge lets the cream ink read at both ends.
+         Switches instantly with the room — no fade. */
+      .scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0;
+        background: linear-gradient(to bottom, rgba(18, 21, 12, 0.38), rgba(18, 21, 12, 0) 26%, rgba(18, 21, 12, 0) 60%, rgba(18, 21, 12, 0.45));
+      }
+      html[data-room="olive"] .scrim { opacity: 1; }
 
       /* ---------- Veil: UI over the image ---------- */
       .veil {
@@ -330,6 +344,7 @@
       <img class="stage-study s-navy" src="assets/study-03-navy.webp" alt="" width="1280" height="1920" />
       <img class="stage-study s-olive" src="assets/study-04-olive.webp" alt="" width="1280" height="1920" />
     </div>
+    <div class="scrim" aria-hidden="true"></div>
 
     <main class="veil">
       <div class="veil-top">
