@@ -52,8 +52,8 @@
       }
 
       /* ---------- Rooms: page tone + UI ink per study ----------
-         Ink flips WITH the image in the same instant (hard cut).
-         No transitions anywhere: a mid-fade frame is a bug. */
+         Rooms change at the midpoint of the fade, while the screen
+         is solid room colour — ink can never sit on the wrong room. */
       html[data-room="black"] {
         --room-bg: #16171b;
         --room-fg: #f4f1ea;
@@ -114,7 +114,10 @@
       }
       [hidden] { display: none !important; }
 
-      /* ---------- Full-bleed stage: hard cuts only ---------- */
+      /* ---------- Full-bleed stage: fade THROUGH the room colour ----------
+         A study never dissolves into another study. It eases down
+         into its own solid room colour; the next study eases up out
+         of its colour. No superimposed faces, ever. */
       .stage {
         position: fixed;
         inset: 0;
@@ -130,10 +133,15 @@
         display: block;
         opacity: 0;
         visibility: hidden;
+        transition: opacity 0.85s ease, visibility 0s linear 0.85s;
       }
       .stage-study.is-active {
         opacity: 1;
         visibility: visible;
+        transition: opacity 0.85s ease;
+      }
+      .stage-study.snap {
+        transition: none !important;
       }
       .stage-study.s-black { object-position: 50% 40%; }
       .stage-study.s-yellow { object-position: 50% 15%; }
@@ -142,8 +150,7 @@
 
       /* ---------- Scrim: olive-only edge darkening ----------
          Olive is the one mixed-tone room (bright roof, dark jacket).
-         A soft dark edge lets the cream ink read at both ends.
-         Switches instantly with the room — no fade. */
+         A soft dark edge lets the cream ink read at both ends. */
       .scrim {
         position: fixed;
         inset: 0;
@@ -420,56 +427,90 @@
         }
         window.addEventListener("load", fitWordmark);
 
-        /* ---------- Rooms: cinematic hard cuts ----------
-           Image, page tone, ink and swatch state all switch in the
-           same tick. No crossfade, no colour transition — the old
-           fade superimposed two faces and left black ink sitting on
-           the navy room for over a second. */
+        /* ---------- Rooms: slow fade THROUGH the room colour ----------
+           The outgoing study eases down into its own solid room colour
+           (0.85s). At the midpoint — screen solid, no image showing —
+           the room flips: background, ink, logo and swatch all change
+           together, so ink can never sit on the wrong room. Then the
+           incoming study eases up out of its colour (0.85s). Two
+           portraits never overlap, so no faces ever superimpose. */
         var rooms = ["black", "yellow", "navy", "olive"];
         var roomBg = { black: "#16171b", yellow: "#d2a63e", navy: "#1e2946", olive: "#565a3e" };
+        var FADE_MS = 850;
+        var HOLD_MS = 5000; /* full-strength hold between fade midpoints */
         var metaTheme = document.getElementById("metaThemeColor");
         var studies = document.querySelectorAll(".stage-study");
         var swatches = document.querySelectorAll("[data-room-btn]");
         var current = 0;
-        var timer = null;
+        var fading = false;
+        var holdTimer = null;
+        var midTimer = null;
 
-        function setRoom(index) {
-          current = index;
+        function paintRoom(index) {
           var room = rooms[index];
           document.documentElement.setAttribute("data-room", room);
           if (metaTheme) metaTheme.setAttribute("content", roomBg[room]);
-          for (var i = 0; i < studies.length; i++) {
-            studies[i].classList.toggle("is-active", i === index);
-          }
           for (var j = 0; j < swatches.length; j++) {
             var on = swatches[j].getAttribute("data-room-btn") === room;
             swatches[j].classList.toggle("is-active", on);
             swatches[j].setAttribute("aria-pressed", on ? "true" : "false");
           }
         }
-        function startCycle() {
-          stopCycle();
-          timer = setInterval(function () {
-            setRoom((current + 1) % rooms.length);
-          }, 5000);
+        function showStudy(index) {
+          for (var i = 0; i < studies.length; i++) {
+            studies[i].classList.toggle("is-active", i === index);
+          }
         }
-        function stopCycle() {
-          if (timer) { clearInterval(timer); timer = null; }
+        function snapStudiesOff() {
+          for (var i = 0; i < studies.length; i++) {
+            studies[i].classList.add("snap");
+            studies[i].classList.remove("is-active");
+          }
+          /* force reflow so the snap takes before any fade-in */
+          void document.body.offsetWidth;
+          for (var k = 0; k < studies.length; k++) {
+            studies[k].classList.remove("snap");
+          }
         }
-        for (var k = 0; k < swatches.length; k++) {
-          swatches[k].addEventListener("click", function () {
+        function scheduleNext() {
+          clearTimeout(holdTimer);
+          holdTimer = setTimeout(function () {
+            transitionTo((current + 1) % rooms.length);
+          }, HOLD_MS);
+        }
+        function transitionTo(index) {
+          if (index === current && !fading) { scheduleNext(); return; }
+          clearTimeout(holdTimer);
+          if (fading) {
+            /* interrupted mid-fade: snap to solid colour, then go */
+            clearTimeout(midTimer);
+            snapStudiesOff();
+          }
+          fading = true;
+          studies[current].classList.remove("is-active"); /* fade out to this room's colour */
+          midTimer = setTimeout(function () {
+            current = index;
+            paintRoom(index);   /* ink + tone flip while screen is solid colour */
+            showStudy(index);   /* fade in from the new room's colour */
+            fading = false;
+            scheduleNext();
+          }, FADE_MS);
+        }
+        for (var s = 0; s < swatches.length; s++) {
+          swatches[s].addEventListener("click", function () {
             var idx = rooms.indexOf(this.getAttribute("data-room-btn"));
-            if (idx >= 0) {
-              setRoom(idx);
-              startCycle(); /* rotation resumes from the chosen room */
-            }
+            if (idx >= 0 && idx !== current) transitionTo(idx);
           });
         }
         /* ?room=<name> opens on that room (verification / shared links) */
         var wanted = new URLSearchParams(window.location.search).get("room");
         var wantedIdx = rooms.indexOf(wanted);
-        if (wantedIdx >= 0) setRoom(wantedIdx);
-        startCycle();
+        if (wantedIdx >= 0) {
+          current = wantedIdx;
+          paintRoom(wantedIdx);
+          showStudy(wantedIdx);
+        }
+        scheduleNext();
 
         /* ---------- Waitlist ---------- */
         var wlForm = document.getElementById("waitlistForm");
