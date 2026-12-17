@@ -174,7 +174,7 @@
         background: linear-gradient(to bottom, rgba(18, 21, 12, 0.38), rgba(18, 21, 12, 0) 26%, rgba(18, 21, 12, 0) 60%, rgba(18, 21, 12, 0.45));
       }
       .scrim-light {
-        background: linear-gradient(to top, rgba(252, 244, 214, 0.62), rgba(252, 244, 214, 0.28) 22%, rgba(252, 244, 214, 0) 42%);
+        background: linear-gradient(to top, rgba(253, 247, 224, 0.9), rgba(253, 247, 224, 0.74) 18%, rgba(253, 247, 224, 0.38) 34%, rgba(253, 247, 224, 0) 54%);
       }
       html[data-room="olive"] .scrim-dark { opacity: 1; }
       html[data-room="yellow"] .scrim-light { opacity: 1; }
@@ -250,6 +250,9 @@
         border-bottom: 1px solid var(--room-line);
       }
       .waitlist-form:focus-within { border-bottom-color: var(--room-fg); }
+      /* Yellow's saturated lower third swallows a 1px line */
+      html[data-room="yellow"] .waitlist-form { border-bottom-width: 2px; }
+      html[data-room="yellow"] .waitlist-input::placeholder { font-weight: 500; }
       .waitlist-input {
         flex: 1 1 auto;
         min-width: 0;
