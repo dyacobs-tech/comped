@@ -49,6 +49,12 @@
       :root {
         color-scheme: light;
         --bottom-pad: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        /* The studies are vertical portraits. On a portrait screen the
+           panel is the whole screen; on a horizontal screen it is a
+           centred vertical poster at the image's exact 2:3 ratio, so
+           the composition is never cropped into a landscape band.
+           The room colour fills the sides. */
+        --panel-w: min(100vw, calc(100dvh * 2 / 3));
       }
 
       /* ---------- Rooms: page tone + UI ink per study ----------
@@ -92,10 +98,11 @@
         overflow-x: clip;
         max-width: 100%;
       }
-      html { background: var(--room-bg); }
+      html { background: var(--side-bg, var(--room-bg)); transition: background-color 1.6s ease; }
       body {
         margin: 0;
-        background: var(--room-bg);
+        background: var(--side-bg, var(--room-bg));
+        transition: background-color 1.6s ease;
         color: var(--room-fg);
         font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
         font-size: 15px;
@@ -121,9 +128,17 @@
          never a bare solid colour. */
       .stage {
         position: fixed;
-        inset: 0;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: var(--panel-w);
         z-index: 0;
         background: var(--room-bg);
+      }
+      /* Poster edge where the panel meets the room colour */
+      @media (min-aspect-ratio: 2/3) {
+        .stage { box-shadow: 0 0 90px rgba(0, 0, 0, 0.28); }
       }
       .stage-study {
         position: absolute;
@@ -164,7 +179,11 @@
          ink off the image. Both ease with the blend. */
       .scrim {
         position: fixed;
-        inset: 0;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: var(--panel-w);
         z-index: 1;
         pointer-events: none;
         opacity: 0;
@@ -183,6 +202,8 @@
       .veil {
         position: relative;
         z-index: 2;
+        width: var(--panel-w);
+        margin-inline: auto;
         min-height: 100vh;
         min-height: 100dvh;
         display: flex;
@@ -503,6 +524,7 @@
           if (fading) finishFade(); /* settle any blend in progress first */
           if (index === current) { scheduleNext(); return; }
           fading = true;
+          document.documentElement.style.setProperty("--side-bg", roomBg[rooms[index]]);
           var outgoing = current;
           studies[outgoing].classList.add("is-under");    /* stays fully up underneath */
           studies[outgoing].classList.remove("is-active");
@@ -527,10 +549,12 @@
           });
         }
         /* ?room=<name> opens on that room (verification / shared links) */
+        document.documentElement.style.setProperty("--side-bg", roomBg[rooms[current]]);
         var wanted = new URLSearchParams(window.location.search).get("room");
         var wantedIdx = rooms.indexOf(wanted);
         if (wantedIdx >= 0) {
           current = wantedIdx;
+          document.documentElement.style.setProperty("--side-bg", roomBg[rooms[wantedIdx]]);
           paintRoom(wantedIdx);
           showStudy(wantedIdx);
         }
