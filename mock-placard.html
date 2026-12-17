@@ -25,6 +25,13 @@
         font-display: swap;
       }
       @font-face {
+        font-family: "Cormorant Garamond";
+        src: url("assets/cormorant-italic-500.woff2") format("woff2");
+        font-weight: 500;
+        font-style: italic;
+        font-display: swap;
+      }
+      @font-face {
         font-family: "Archivo";
         src: url("assets/archivo-400.woff2") format("woff2");
         font-weight: 400;
@@ -251,10 +258,25 @@
       }
       .cover-wm .wm-comped, .cover-wm .wm-studio { font-size: 40px; }
       .cover-line {
-        font-size: 15px;
-        font-weight: 700;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-weight: 500;
+        font-size: 25px;
+        line-height: 1.15;
+        letter-spacing: 0.01em;
         color: var(--room-fg);
-        margin: 0 0 26px;
+        margin: 0 0 22px;
+      }
+      /* Mock variant B: ?font=oswald — spaced Oswald Light capitals */
+      body[data-font="oswald"] .cover-line {
+        font-family: "Oswald", "Archivo", sans-serif;
+        font-style: normal;
+        font-weight: 300;
+        font-size: 13.5px;
+        letter-spacing: 0.42em;
+        padding-left: 0.42em;
+        text-transform: uppercase;
+        margin-bottom: 26px;
       }
 
       /* ---------- Waitlist: editorial underlined field + arrow ---------- */
@@ -602,6 +624,8 @@
             if (idx >= 0 && idx !== current) transitionTo(idx);
           });
         }
+        var fontParam = new URLSearchParams(window.location.search).get("font");
+        if (fontParam) document.body.setAttribute("data-font", fontParam);
         /* ?room=<name> opens on that room (verification / shared links) */
         var wanted = new URLSearchParams(window.location.search).get("room");
         var wantedIdx = rooms.indexOf(wanted);
