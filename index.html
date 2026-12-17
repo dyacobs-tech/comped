@@ -114,10 +114,11 @@
       }
       [hidden] { display: none !important; }
 
-      /* ---------- Full-bleed stage: fade THROUGH the room colour ----------
-         A study never dissolves into another study. It eases down
-         into its own solid room colour; the next study eases up out
-         of its colour. No superimposed faces, ever. */
+      /* ---------- Full-bleed stage: direct blend ----------
+         Studies dissolve straight into each other, like the original
+         Dec 16 build. The outgoing study stays fully up underneath
+         while the incoming one eases in over it — the screen is
+         never a bare solid colour. */
       .stage {
         position: fixed;
         inset: 0;
@@ -133,12 +134,18 @@
         display: block;
         opacity: 0;
         visibility: hidden;
-        transition: opacity 0.85s ease, visibility 0s linear 0.85s;
+        transition: opacity 1.4s ease, visibility 0s linear 1.4s;
       }
       .stage-study.is-active {
         opacity: 1;
         visibility: visible;
-        transition: opacity 0.85s ease;
+        z-index: 1;
+        transition: opacity 1.4s ease;
+      }
+      .stage-study.is-under {
+        opacity: 1;
+        visibility: visible;
+        transition: none;
       }
       .stage-study.snap {
         transition: none !important;
@@ -157,6 +164,7 @@
         z-index: 1;
         pointer-events: none;
         opacity: 0;
+        transition: opacity 0.7s ease;
         background: linear-gradient(to bottom, rgba(18, 21, 12, 0.38), rgba(18, 21, 12, 0) 26%, rgba(18, 21, 12, 0) 60%, rgba(18, 21, 12, 0.45));
       }
       html[data-room="olive"] .scrim { opacity: 1; }
@@ -427,17 +435,17 @@
         }
         window.addEventListener("load", fitWordmark);
 
-        /* ---------- Rooms: slow fade THROUGH the room colour ----------
-           The outgoing study eases down into its own solid room colour
-           (0.85s). At the midpoint — screen solid, no image showing —
-           the room flips: background, ink, logo and swatch all change
-           together, so ink can never sit on the wrong room. Then the
-           incoming study eases up out of its colour (0.85s). Two
-           portraits never overlap, so no faces ever superimpose. */
+        /* ---------- Rooms: slow direct blend (original behaviour) ----------
+           The incoming study dissolves straight in over the outgoing
+           one (1.4s); the outgoing stays fully up underneath, so the
+           screen is never a bare solid colour. Ink, tone, logo and
+           swatch flip at the blend's midpoint — the one moment both
+           rooms are equally present — instead of on a separate timer
+           like the old build, which left black ink on navy. */
         var rooms = ["black", "yellow", "navy", "olive"];
         var roomBg = { black: "#16171b", yellow: "#d2a63e", navy: "#1e2946", olive: "#565a3e" };
-        var FADE_MS = 850;
-        var HOLD_MS = 5000; /* full-strength hold between fade midpoints */
+        var FADE_MS = 1400;
+        var HOLD_MS = 5000; /* full-strength hold between blends */
         var metaTheme = document.getElementById("metaThemeColor");
         var studies = document.querySelectorAll(".stage-study");
         var swatches = document.querySelectorAll("[data-room-btn]");
@@ -445,6 +453,7 @@
         var fading = false;
         var holdTimer = null;
         var midTimer = null;
+        var endTimer = null;
 
         function paintRoom(index) {
           var room = rooms[index];
@@ -459,18 +468,14 @@
         function showStudy(index) {
           for (var i = 0; i < studies.length; i++) {
             studies[i].classList.toggle("is-active", i === index);
+            studies[i].classList.remove("is-under");
           }
         }
-        function snapStudiesOff() {
-          for (var i = 0; i < studies.length; i++) {
-            studies[i].classList.add("snap");
-            studies[i].classList.remove("is-active");
-          }
-          /* force reflow so the snap takes before any fade-in */
-          void document.body.offsetWidth;
-          for (var k = 0; k < studies.length; k++) {
-            studies[k].classList.remove("snap");
-          }
+        function finishFade() {
+          clearTimeout(midTimer);
+          clearTimeout(endTimer);
+          showStudy(current);
+          fading = false;
         }
         function scheduleNext() {
           clearTimeout(holdTimer);
@@ -481,17 +486,22 @@
         function transitionTo(index) {
           if (index === current && !fading) { scheduleNext(); return; }
           clearTimeout(holdTimer);
-          if (fading) {
-            /* interrupted mid-fade: snap to solid colour, then go */
-            clearTimeout(midTimer);
-            snapStudiesOff();
-          }
+          if (fading) finishFade(); /* settle any blend in progress first */
+          if (index === current) { scheduleNext(); return; }
           fading = true;
-          studies[current].classList.remove("is-active"); /* fade out to this room's colour */
+          var outgoing = current;
+          studies[outgoing].classList.add("is-under"); /* stays fully up underneath */
+          studies[index].classList.add("is-active");   /* dissolves in over it */
           midTimer = setTimeout(function () {
+            paintRoom(index); /* ink flips at the midpoint of the blend */
+          }, FADE_MS / 2);
+          endTimer = setTimeout(function () {
             current = index;
-            paintRoom(index);   /* ink + tone flip while screen is solid colour */
-            showStudy(index);   /* fade in from the new room's colour */
+            studies[outgoing].classList.add("snap");
+            studies[outgoing].classList.remove("is-under");
+            studies[outgoing].classList.remove("is-active");
+            void document.body.offsetWidth;
+            studies[outgoing].classList.remove("snap");
             fading = false;
             scheduleNext();
           }, FADE_MS);
