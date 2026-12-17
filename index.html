@@ -134,17 +134,18 @@
         display: block;
         opacity: 0;
         visibility: hidden;
-        transition: opacity 1.4s ease, visibility 0s linear 1.4s;
+        transition: opacity 1.6s ease, visibility 0s linear 1.6s;
       }
       .stage-study.is-active {
         opacity: 1;
         visibility: visible;
-        z-index: 1;
-        transition: opacity 1.4s ease;
+        z-index: 2;
+        transition: opacity 1.6s ease;
       }
       .stage-study.is-under {
         opacity: 1;
         visibility: visible;
+        z-index: 1;
         transition: none;
       }
       .stage-study.snap {
@@ -444,7 +445,7 @@
            like the old build, which left black ink on navy. */
         var rooms = ["black", "yellow", "navy", "olive"];
         var roomBg = { black: "#16171b", yellow: "#d2a63e", navy: "#1e2946", olive: "#565a3e" };
-        var FADE_MS = 1400;
+        var FADE_MS = 1600;
         var HOLD_MS = 5000; /* full-strength hold between blends */
         var metaTheme = document.getElementById("metaThemeColor");
         var studies = document.querySelectorAll(".stage-study");
@@ -490,16 +491,16 @@
           if (index === current) { scheduleNext(); return; }
           fading = true;
           var outgoing = current;
-          studies[outgoing].classList.add("is-under"); /* stays fully up underneath */
-          studies[index].classList.add("is-active");   /* dissolves in over it */
+          studies[outgoing].classList.add("is-under");    /* stays fully up underneath */
+          studies[outgoing].classList.remove("is-active");
+          studies[index].classList.add("is-active");      /* dissolves in over it, always on top */
           midTimer = setTimeout(function () {
             paintRoom(index); /* ink flips at the midpoint of the blend */
-          }, FADE_MS / 2);
+          }, FADE_MS * 0.55);
           endTimer = setTimeout(function () {
             current = index;
             studies[outgoing].classList.add("snap");
             studies[outgoing].classList.remove("is-under");
-            studies[outgoing].classList.remove("is-active");
             void document.body.offsetWidth;
             studies[outgoing].classList.remove("snap");
             fading = false;
