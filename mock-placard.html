@@ -385,15 +385,16 @@
       }
 
       /* ---------- MOCK: museum placard + marginalia (desktop sides) ---------- */
-      .placard, .margin-note { display: none; }
+      .placard,
       @media (min-aspect-ratio: 2/3) and (min-width: 900px) {
         .placard {
           display: flex;
           flex-direction: column;
-          gap: 6px;
+          gap: 8px;
           position: fixed;
-          left: 44px;
-          bottom: 44px;
+          right: calc(50% + var(--panel-w) / 2 + 40px);
+          top: 44%;
+          transform: translateY(-50%);
           z-index: 3;
           color: #141519;
         }
@@ -404,7 +405,7 @@
           margin-bottom: 10px;
         }
         .placard-no {
-          font-size: 10.5px;
+          font-size: 11.5px;
           font-weight: 600;
           letter-spacing: 0.42em;
           text-transform: uppercase;
@@ -412,7 +413,7 @@
         .placard-name {
           font-family: "Oswald", "Archivo", sans-serif;
           font-weight: 300;
-          font-size: 30px;
+          font-size: 42px;
           line-height: 1;
           letter-spacing: 0.14em;
           text-transform: uppercase;
@@ -423,27 +424,6 @@
           text-transform: uppercase;
           color: rgba(20, 21, 25, 0.55);
           margin-top: 4px;
-        }
-        .margin-note {
-          display: block;
-          position: fixed;
-          top: 50%;
-          z-index: 3;
-          writing-mode: vertical-rl;
-          font-size: 10px;
-          font-weight: 500;
-          letter-spacing: 0.5em;
-          text-transform: uppercase;
-          color: rgba(20, 21, 25, 0.62);
-          white-space: nowrap;
-        }
-        .margin-left {
-          left: 30px;
-          transform: translateY(-50%) rotate(180deg);
-        }
-        .margin-right {
-          right: 30px;
-          transform: translateY(-50%);
         }
       }
     </style>
@@ -465,8 +445,6 @@
       <span class="placard-name" id="placardName">Black</span>
       <span class="placard-sub">Comped Studio</span>
     </div>
-    <div class="margin-note margin-left" aria-hidden="true">A study in color</div>
-    <div class="margin-note margin-right" aria-hidden="true">Comped Studio — MMXXVI</div>
     <main class="veil">
       <div class="veil-top">
         <span class="cover-lockup">
