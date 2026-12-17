@@ -53,7 +53,7 @@
            panel is the whole screen; on a horizontal screen it is a
            centred vertical poster at the image's exact 2:3 ratio, so
            the composition is never cropped into a landscape band.
-           The room colour fills the sides. */
+           The sides stay white always — a gallery wall. */
         --panel-w: min(100vw, calc(100dvh * 2 / 3));
       }
 
@@ -98,11 +98,10 @@
         overflow-x: clip;
         max-width: 100%;
       }
-      html { background: var(--side-bg, var(--room-bg)); transition: background-color 1.6s ease; }
+      html { background: #ffffff; }
       body {
         margin: 0;
-        background: var(--side-bg, var(--room-bg));
-        transition: background-color 1.6s ease;
+        background: #ffffff;
         color: var(--room-fg);
         font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
         font-size: 15px;
@@ -524,7 +523,6 @@
           if (fading) finishFade(); /* settle any blend in progress first */
           if (index === current) { scheduleNext(); return; }
           fading = true;
-          document.documentElement.style.setProperty("--side-bg", roomBg[rooms[index]]);
           var outgoing = current;
           studies[outgoing].classList.add("is-under");    /* stays fully up underneath */
           studies[outgoing].classList.remove("is-active");
@@ -549,12 +547,10 @@
           });
         }
         /* ?room=<name> opens on that room (verification / shared links) */
-        document.documentElement.style.setProperty("--side-bg", roomBg[rooms[current]]);
         var wanted = new URLSearchParams(window.location.search).get("room");
         var wantedIdx = rooms.indexOf(wanted);
         if (wantedIdx >= 0) {
           current = wantedIdx;
-          document.documentElement.style.setProperty("--side-bg", roomBg[rooms[wantedIdx]]);
           paintRoom(wantedIdx);
           showStudy(wantedIdx);
         }
