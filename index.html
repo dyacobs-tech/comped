@@ -92,6 +92,14 @@
         --room-error: #ffb0a5;
         --room-logo-filter: invert(1);
       }
+      html[data-room="cream"] {
+        --room-bg: #e9dfca;
+        --room-fg: #241c10;
+        --room-soft: rgba(36, 28, 16, 0.8);
+        --room-line: rgba(36, 28, 16, 0.75);
+        --room-error: #9c1a10;
+        --room-logo-filter: none;
+      }
 
       * { box-sizing: border-box; }
       html, body {
@@ -169,6 +177,7 @@
       .stage-study.s-yellow { object-position: 50% 15%; }
       .stage-study.s-navy { object-position: 50% 30%; }
       .stage-study.s-olive { object-position: 50% 32%; }
+      .stage-study.s-cream { object-position: 50% 18%; }
 
       /* ---------- Scrims: quiet the image behind the UI ----------
          Olive is mixed-tone (bright roof, dark jacket): a soft dark
@@ -196,6 +205,7 @@
       }
       html[data-room="olive"] .scrim-dark { opacity: 1; }
       html[data-room="yellow"] .scrim-light { opacity: 1; }
+      html[data-room="cream"] .scrim-light { opacity: 1; }
 
       /* ---------- Veil: UI over the image ---------- */
       .veil {
@@ -276,7 +286,9 @@
       .waitlist-form:focus-within { border-bottom-color: var(--room-fg); }
       /* Yellow's saturated lower third swallows a 1px line */
       html[data-room="yellow"] .waitlist-form { border-bottom-width: 2px; }
+      html[data-room="cream"] .waitlist-form { border-bottom-width: 2px; }
       html[data-room="yellow"] .waitlist-input::placeholder { font-weight: 500; }
+      html[data-room="cream"] .waitlist-input::placeholder { font-weight: 500; }
       .waitlist-input {
         flex: 1 1 auto;
         min-width: 0;
@@ -440,6 +452,7 @@
       <img class="stage-study s-yellow" src="assets/study-02-yellow.webp" alt="" width="1280" height="1920" />
       <img class="stage-study s-navy" src="assets/study-03-navy.webp" alt="" width="1280" height="1920" />
       <img class="stage-study s-olive" src="assets/study-04-olive.webp" alt="" width="1280" height="1920" />
+      <img class="stage-study s-cream" src="assets/study-05-cream.webp" alt="" width="1408" height="1760" />
     </div>
     <div class="scrim scrim-dark" aria-hidden="true"></div>
     <div class="scrim scrim-light" aria-hidden="true"></div>
@@ -484,6 +497,7 @@
           <button type="button" class="swatch" data-room-btn="yellow" style="--sw:#d2a63e" aria-label="Yellow" aria-pressed="false"></button>
           <button type="button" class="swatch" data-room-btn="navy" style="--sw:#1e2946" aria-label="Navy" aria-pressed="false"></button>
           <button type="button" class="swatch" data-room-btn="olive" style="--sw:#565a3e" aria-label="Olive" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-room-btn="cream" style="--sw:#e9dfca" aria-label="Cream" aria-pressed="false"></button>
         </div>
 
         <footer class="site-footer">
@@ -532,8 +546,8 @@
            swatch flip at the blend's midpoint — the one moment both
            rooms are equally present — instead of on a separate timer
            like the old build, which left black ink on navy. */
-        var rooms = ["black", "yellow", "navy", "olive"];
-        var roomBg = { black: "#16171b", yellow: "#d2a63e", navy: "#1e2946", olive: "#565a3e" };
+        var rooms = ["black", "yellow", "navy", "olive", "cream"];
+        var roomBg = { black: "#16171b", yellow: "#d2a63e", navy: "#1e2946", olive: "#565a3e", cream: "#e9dfca" };
         var FADE_MS = 1600;
         var HOLD_MS = 5000; /* full-strength hold between blends */
         var metaTheme = document.getElementById("metaThemeColor");
@@ -545,8 +559,8 @@
         var midTimer = null;
         var endTimer = null;
 
-        var studyNo = { black: "01", yellow: "02", navy: "03", olive: "04" };
-        var studyName = { black: "Black", yellow: "Yellow", navy: "Navy", olive: "Olive" };
+        var studyNo = { black: "01", yellow: "02", navy: "03", olive: "04", cream: "05" };
+        var studyName = { black: "Black", yellow: "Yellow", navy: "Navy", olive: "Olive", cream: "Cream" };
         function paintRoom(index) {
           var room = rooms[index];
           var pNo = document.getElementById("placardNo");
