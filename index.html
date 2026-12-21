@@ -108,6 +108,14 @@
         --room-error: #9c1a10;
         --room-logo-filter: none;
       }
+      html[data-room="peach"] {
+        --room-bg: #e8ab7e;
+        --room-fg: #38200e;
+        --room-soft: rgba(56, 32, 14, 0.82);
+        --room-line: rgba(56, 32, 14, 0.75);
+        --room-error: #9c1a10;
+        --room-logo-filter: none;
+      }
 
       * { box-sizing: border-box; }
       html, body {
@@ -187,6 +195,7 @@
       .stage-study.s-olive { object-position: 50% 32%; }
       .stage-study.s-cream { object-position: 50% 18%; }
       .stage-study.s-babyblue { object-position: 50% 50%; }
+      .stage-study.s-peach { object-position: 50% 50%; }
 
       /* ---------- Scrims: quiet the image behind the UI ----------
          Olive is mixed-tone (bright roof, dark jacket): a soft dark
@@ -216,6 +225,7 @@
       html[data-room="yellow"] .scrim-light { opacity: 1; }
       html[data-room="cream"] .scrim-light { opacity: 1; }
       html[data-room="babyblue"] .scrim-light { opacity: 1; }
+      html[data-room="peach"] .scrim-light { opacity: 1; }
 
       /* ---------- Veil: UI over the image ---------- */
       .veil {
@@ -298,9 +308,11 @@
       html[data-room="yellow"] .waitlist-form { border-bottom-width: 2px; }
       html[data-room="cream"] .waitlist-form { border-bottom-width: 2px; }
       html[data-room="babyblue"] .waitlist-form { border-bottom-width: 2px; }
+      html[data-room="peach"] .waitlist-form { border-bottom-width: 2px; }
       html[data-room="yellow"] .waitlist-input::placeholder { font-weight: 500; }
       html[data-room="cream"] .waitlist-input::placeholder { font-weight: 500; }
       html[data-room="babyblue"] .waitlist-input::placeholder { font-weight: 500; }
+      html[data-room="peach"] .waitlist-input::placeholder { font-weight: 500; }
       .waitlist-input {
         flex: 1 1 auto;
         min-width: 0;
@@ -466,6 +478,7 @@
       <img class="stage-study s-olive" src="assets/study-04-olive.webp" alt="" width="1280" height="1920" />
       <img class="stage-study s-cream" src="assets/study-05-cream.webp" alt="" width="1408" height="1760" />
       <img class="stage-study s-babyblue" src="assets/study-06-babyblue.webp" alt="" width="1408" height="1760" />
+      <img class="stage-study s-peach" src="assets/study-07-peach.jpg" alt="" width="864" height="1152" />
     </div>
     <div class="scrim scrim-dark" aria-hidden="true"></div>
     <div class="scrim scrim-light" aria-hidden="true"></div>
@@ -512,6 +525,7 @@
           <button type="button" class="swatch" data-room-btn="olive" style="--sw:#565a3e" aria-label="Olive" aria-pressed="false"></button>
           <button type="button" class="swatch" data-room-btn="cream" style="--sw:#e9dfca" aria-label="Cream" aria-pressed="false"></button>
           <button type="button" class="swatch" data-room-btn="babyblue" style="--sw:#a8c8e8" aria-label="Baby Blue" aria-pressed="false"></button>
+          <button type="button" class="swatch" data-room-btn="peach" style="--sw:#f0b48c" aria-label="Peach" aria-pressed="false"></button>
         </div>
 
         <footer class="site-footer">
@@ -560,8 +574,8 @@
            swatch flip at the blend's midpoint — the one moment both
            rooms are equally present — instead of on a separate timer
            like the old build, which left black ink on navy. */
-        var rooms = ["black", "yellow", "navy", "olive", "cream", "babyblue"];
-        var roomBg = { black: "#16171b", yellow: "#d2a63e", navy: "#1e2946", olive: "#565a3e", cream: "#e9dfca", babyblue: "#8fb0d4" };
+        var rooms = ["black", "yellow", "navy", "olive", "cream", "babyblue", "peach"];
+        var roomBg = { black: "#16171b", yellow: "#d2a63e", navy: "#1e2946", olive: "#565a3e", cream: "#e9dfca", babyblue: "#8fb0d4", peach: "#e8ab7e" };
         var FADE_MS = 1600;
         var HOLD_MS = 5000; /* full-strength hold between blends */
         var metaTheme = document.getElementById("metaThemeColor");
@@ -573,8 +587,8 @@
         var midTimer = null;
         var endTimer = null;
 
-        var studyNo = { black: "01", yellow: "02", navy: "03", olive: "04", cream: "05", babyblue: "06" };
-        var studyName = { black: "Black", yellow: "Yellow", navy: "Navy", olive: "Olive", cream: "Cream", babyblue: "Baby Blue" };
+        var studyNo = { black: "01", yellow: "02", navy: "03", olive: "04", cream: "05", babyblue: "06", peach: "07" };
+        var studyName = { black: "Black", yellow: "Yellow", navy: "Navy", olive: "Olive", cream: "Cream", babyblue: "Baby Blue", peach: "Peach" };
         function paintRoom(index) {
           var room = rooms[index];
           var pNo = document.getElementById("placardNo");
