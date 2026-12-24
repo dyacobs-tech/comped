@@ -424,6 +424,70 @@
         .swatches { margin-top: 16px; }
       }
 
+
+      /* ---------- Neu layer (Dec 24, 2026) ----------
+         One light, one token. The room colour is the surface token;
+         every shadow derives from it. --lx/--ly are the light's
+         direction (set by JS from pointer / touch); shadows fall
+         opposite the light. Email field = carved well, arrow and
+         swatches = raised keys. Wordmark and imagery untouched. */
+      :root {
+        --lx: -0.55;
+        --ly: -0.83;
+        --neu-dark: color-mix(in srgb, var(--room-bg) 52%, black);
+        --neu-light: color-mix(in srgb, var(--room-bg) 58%, white);
+        --neu-face: color-mix(in srgb, var(--room-bg) 92%, white);
+      }
+      .waitlist-form {
+        border-bottom: none !important;
+        background: var(--neu-face);
+        border-radius: 999px;
+        padding: 6px 6px 6px 22px;
+        gap: 8px;
+        box-shadow:
+          inset calc(var(--lx) * -7px) calc(var(--ly) * -7px) 14px var(--neu-dark),
+          inset calc(var(--lx) * 7px) calc(var(--ly) * 7px) 14px var(--neu-light);
+        transition: background 0.9s ease;
+      }
+      .waitlist-input { padding: 10px 2px; }
+      .waitlist-btn {
+        min-width: 52px;
+        border-radius: 999px;
+        padding: 0;
+        background: var(--neu-face);
+        box-shadow:
+          calc(var(--lx) * -5px) calc(var(--ly) * -5px) 11px var(--neu-dark),
+          calc(var(--lx) * 5px) calc(var(--ly) * 5px) 11px var(--neu-light);
+        transition: box-shadow 0.18s ease, background 0.9s ease;
+      }
+      .waitlist-btn:active {
+        box-shadow:
+          inset calc(var(--lx) * -4px) calc(var(--ly) * -4px) 9px var(--neu-dark),
+          inset calc(var(--lx) * 4px) calc(var(--ly) * 4px) 9px var(--neu-light);
+      }
+      .swatches { gap: 18px; }
+      .swatch {
+        width: 20px;
+        height: 20px;
+        border: none;
+        box-shadow:
+          calc(var(--lx) * -4px) calc(var(--ly) * -4px) 9px rgba(0,0,0,0.38),
+          calc(var(--lx) * 4px) calc(var(--ly) * 4px) 9px rgba(255,255,255,0.30);
+        transition: box-shadow 0.18s ease, transform 0.18s ease;
+      }
+      .swatch.is-active {
+        outline: none;
+        transform: scale(1.18);
+        box-shadow:
+          inset calc(var(--lx) * -3px) calc(var(--ly) * -3px) 7px rgba(0,0,0,0.42),
+          inset calc(var(--lx) * 3px) calc(var(--ly) * 3px) 7px rgba(255,255,255,0.34);
+      }
+      .cover-line {
+        text-shadow:
+          calc(var(--lx) * -1.5px) calc(var(--ly) * -1.5px) 3px rgba(0,0,0,0.35),
+          calc(var(--lx) * 1.5px) calc(var(--ly) * 1.5px) 3px rgba(255,255,255,0.22);
+      }
+
       /* ---------- Museum placard (desktop sides only) ----------
          A gallery wall label beside the panel, eye level, updating
          with the room. The right side stays empty white. */
@@ -659,6 +723,33 @@
           showStudy(wantedIdx);
         }
         scheduleNext();
+
+
+        /* ---------- Neu light: one light follows the hand ----------
+           Pointer on desktop, touch drag on phone. Light direction
+           is normalised from screen centre; shadows fall opposite.
+           Eased so the light drifts like a lamp, never snaps. */
+        var lightTarget = { x: -0.55, y: -0.83 };
+        var lightNow = { x: -0.55, y: -0.83 };
+        function aimLight(clientX, clientY) {
+          var dx = clientX / window.innerWidth - 0.5;
+          var dy = clientY / window.innerHeight - 0.5;
+          var len = Math.sqrt(dx * dx + dy * dy) || 1;
+          lightTarget.x = dx / len;
+          lightTarget.y = dy / len;
+        }
+        window.addEventListener("pointermove", function (e) { aimLight(e.clientX, e.clientY); }, { passive: true });
+        window.addEventListener("touchmove", function (e) {
+          if (e.touches && e.touches[0]) aimLight(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        (function driftLight() {
+          lightNow.x += (lightTarget.x - lightNow.x) * 0.06;
+          lightNow.y += (lightTarget.y - lightNow.y) * 0.06;
+          var root = document.documentElement.style;
+          root.setProperty("--lx", lightNow.x.toFixed(3));
+          root.setProperty("--ly", lightNow.y.toFixed(3));
+          requestAnimationFrame(driftLight);
+        })();
 
         /* ---------- Waitlist ---------- */
         var wlForm = document.getElementById("waitlistForm");
