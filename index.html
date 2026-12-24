@@ -441,13 +441,17 @@
       .waitlist { width: min(480px, calc(var(--panel-w) - 36px)); }
       .waitlist-form {
         border-bottom: none !important;
-        background: var(--neu-face);
+        background: color-mix(in srgb, var(--room-bg) 16%, transparent);
+        -webkit-backdrop-filter: blur(7px) saturate(1.15);
+        backdrop-filter: blur(7px) saturate(1.15);
+        border: 1px solid color-mix(in srgb, var(--room-fg) 26%, transparent);
         border-radius: 999px;
         padding: 6px 6px 6px 22px;
         gap: 8px;
         box-shadow:
-          inset calc(var(--lx) * -10px) calc(var(--ly) * -10px) 18px var(--neu-dark),
-          inset calc(var(--lx) * 10px) calc(var(--ly) * 10px) 18px var(--neu-light);
+          inset calc(var(--lx) * -8px) calc(var(--ly) * -8px) 16px rgba(0,0,0,0.34),
+          inset calc(var(--lx) * 8px) calc(var(--ly) * 8px) 16px rgba(255,255,255,0.30),
+          calc(var(--lx) * -6px) calc(var(--ly) * -6px) 18px rgba(0,0,0,0.22);
         transition: background 0.9s ease;
       }
       .waitlist-input { padding: 10px 2px; }
@@ -455,16 +459,18 @@
         min-width: 52px;
         border-radius: 999px;
         padding: 0;
-        background: var(--neu-face);
+        background: color-mix(in srgb, var(--room-fg) 14%, transparent);
+        border: 1px solid color-mix(in srgb, var(--room-fg) 30%, transparent);
         box-shadow:
-          calc(var(--lx) * -8px) calc(var(--ly) * -8px) 16px var(--neu-dark),
-          calc(var(--lx) * 8px) calc(var(--ly) * 8px) 16px var(--neu-light);
+          calc(var(--lx) * -6px) calc(var(--ly) * -6px) 14px rgba(0,0,0,0.34),
+          calc(var(--lx) * 6px) calc(var(--ly) * 6px) 14px rgba(255,255,255,0.28),
+          inset calc(var(--lx) * 3px) calc(var(--ly) * 3px) 7px rgba(255,255,255,0.30);
         transition: box-shadow 0.18s ease, background 0.9s ease;
       }
       .waitlist-btn:active {
         box-shadow:
-          inset calc(var(--lx) * -4px) calc(var(--ly) * -4px) 9px var(--neu-dark),
-          inset calc(var(--lx) * 4px) calc(var(--ly) * 4px) 9px var(--neu-light);
+          inset calc(var(--lx) * -5px) calc(var(--ly) * -5px) 11px rgba(0,0,0,0.36),
+          inset calc(var(--lx) * 5px) calc(var(--ly) * 5px) 11px rgba(255,255,255,0.30);
       }
       .swatches { gap: 18px; }
       .swatch {
