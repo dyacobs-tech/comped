@@ -434,10 +434,11 @@
       :root {
         --lx: -0.55;
         --ly: -0.83;
-        --neu-dark: color-mix(in srgb, var(--room-bg) 52%, black);
-        --neu-light: color-mix(in srgb, var(--room-bg) 58%, white);
+        --neu-dark: color-mix(in srgb, var(--room-bg) 38%, black);
+        --neu-light: color-mix(in srgb, var(--room-bg) 45%, white);
         --neu-face: color-mix(in srgb, var(--room-bg) 92%, white);
       }
+      .waitlist { width: min(480px, calc(var(--panel-w) - 36px)); }
       .waitlist-form {
         border-bottom: none !important;
         background: var(--neu-face);
@@ -445,8 +446,8 @@
         padding: 6px 6px 6px 22px;
         gap: 8px;
         box-shadow:
-          inset calc(var(--lx) * -7px) calc(var(--ly) * -7px) 14px var(--neu-dark),
-          inset calc(var(--lx) * 7px) calc(var(--ly) * 7px) 14px var(--neu-light);
+          inset calc(var(--lx) * -10px) calc(var(--ly) * -10px) 18px var(--neu-dark),
+          inset calc(var(--lx) * 10px) calc(var(--ly) * 10px) 18px var(--neu-light);
         transition: background 0.9s ease;
       }
       .waitlist-input { padding: 10px 2px; }
@@ -456,8 +457,8 @@
         padding: 0;
         background: var(--neu-face);
         box-shadow:
-          calc(var(--lx) * -5px) calc(var(--ly) * -5px) 11px var(--neu-dark),
-          calc(var(--lx) * 5px) calc(var(--ly) * 5px) 11px var(--neu-light);
+          calc(var(--lx) * -8px) calc(var(--ly) * -8px) 16px var(--neu-dark),
+          calc(var(--lx) * 8px) calc(var(--ly) * 8px) 16px var(--neu-light);
         transition: box-shadow 0.18s ease, background 0.9s ease;
       }
       .waitlist-btn:active {
